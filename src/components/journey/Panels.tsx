@@ -1,5 +1,5 @@
 import type { Chapter } from "@/content/site";
-import { ending, footer, intro, links, person, questionFragments } from "@/content/site";
+import { ending, footer, intro, links, person, portfolioLink, questionFragments } from "@/content/site";
 
 /**
  * The words. These components know nothing about scroll; the desktop and
@@ -154,7 +154,7 @@ export function EndingPanel({ className, headingId = "ending-heading" }: { class
       </h2>
       <p className="journey-ending-body mt-4 max-w-[27rem] text-[1.05rem] leading-[1.6] text-mist/90">{ending.body}</p>
       <nav aria-label="Links" className="journey-links mt-7 flex flex-wrap gap-2">
-        {links.map((link) => (
+        {[portfolioLink, ...links].map((link) => (
           <a
             key={link.label}
             href={link.href}

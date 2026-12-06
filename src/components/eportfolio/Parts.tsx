@@ -1,6 +1,66 @@
+import Link from "next/link";
 import type { Item, Voiced } from "@/content/eportfolio";
 
 const pixelLabel = "font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60 md:text-[0.78rem]";
+
+export const buttonClass =
+  "inline-flex min-h-11 items-center gap-2 border border-mist/50 px-3 py-1.5 font-pixel text-[0.8rem] text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
+
+/** The site's one button (DESIGN.md "Link button"). Internal href uses Link; external opens a new tab. */
+export function LinkButton({
+  href,
+  children,
+  external,
+  download,
+}: {
+  href: string;
+  children: React.ReactNode;
+  external?: boolean;
+  download?: boolean;
+}) {
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={buttonClass}>
+        {children}
+        <span aria-hidden="true" className="text-[0.55rem]">
+          ↗
+        </span>
+      </a>
+    );
+  }
+  if (download) {
+    return (
+      <a href={href} download className={buttonClass}>
+        {children}
+        <span aria-hidden="true" className="text-[0.7rem]">
+          ↓
+        </span>
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={buttonClass}>
+      {children}
+    </Link>
+  );
+}
+
+/** Pixelify draws parentheses like braces, so parentheses are set in the serif face. */
+export function PixelText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/([()])/).map((part, i) =>
+        part === "(" || part === ")" ? (
+          <span key={i} className="font-serif font-normal">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
 
 /** Shown wherever something is not confirmed yet. Disappears with the thing it marks. */
 export function Marker({ children }: { children: React.ReactNode }) {
@@ -51,19 +111,16 @@ export function WorkItem({ item }: { item: Item }) {
           <h3 className="font-serif text-[1.2rem] leading-snug text-mist md:text-[1.3rem]">{item.title}</h3>
           <p className="mt-1 text-[0.95rem] leading-relaxed text-mist/60">{item.meta}</p>
           {item.assumed && <Marker>Assumed · {item.assumed}</Marker>}
-          {!item.file && <Marker>Placeholder · {item.awaiting}</Marker>}
+          {!item.files && <Marker>Placeholder · {item.awaiting}</Marker>}
         </div>
-        {item.file && (
-          <a
-            href={item.file.href}
-            download
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start border border-mist/50 px-3 py-1.5 font-pixel text-[0.8rem] text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy"
-          >
-            Open {item.file.format}
-            <span aria-hidden="true" className="text-[0.7rem]">
-              ↓
-            </span>
-          </a>
+        {item.files && (
+          <div className="flex shrink-0 flex-wrap gap-2 self-start">
+            {item.files.map((file) => (
+              <LinkButton key={file.href} href={file.href} download>
+                Open {file.format}
+              </LinkButton>
+            ))}
+          </div>
         )}
       </div>
     </li>

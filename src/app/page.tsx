@@ -1,12 +1,12 @@
-import { Soundtrack } from "@/components/journey/Soundtrack";
-import { Journey } from "@/components/journey/Journey";
+import type { Metadata } from "next";
+import { Portfolio } from "@/components/eportfolio/Portfolio";
+import { identity } from "@/content/eportfolio";
+
+export const metadata: Metadata = {
+  title: `${identity.name.display} — ePortfolio`,
+  description: identity.course,
+};
 
 export default function Home() {
-  return (
-    <main>
-      <Soundtrack />
-      {/* One scroll-driven journey at every size; phone framing is CSS (globals.css) */}
-      <Journey />
-    </main>
-  );
+  return <Portfolio />;
 }

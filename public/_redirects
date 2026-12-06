@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects: the portfolio moved from /eportfolio to the home page.
+/eportfolio / 301
+/eportfolio/ / 301

@@ -50,6 +50,13 @@ build automatically. The initial production deployment successfully cloned
 the repository, ran `pnpm build`, uploaded the generated `out/` directory, and
 published the site globally.
 
+## Routes
+
+- `/` is the ePortfolio (the landing page). `/journey` is the paper-boat story.
+- `/eportfolio` is the old portfolio address. `public/_redirects` sends it to `/` with a 301
+  on Cloudflare Pages, and `src/app/eportfolio/page.tsx` is a static meta-refresh fallback.
+- Before publishing the portfolio, `pnpm ship-check` must pass (no placeholders left).
+
 ## Search indexing
 
 This site is intended for people who receive the application link, not for

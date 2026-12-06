@@ -31,9 +31,9 @@ export type Item = {
   title: string;
   /** Course, instructor, term: facts, not words about Iris. */
   meta: string;
-  /** Present only when the file is in place. Without it the item renders as a placeholder slot. */
-  file?: PortfolioFile;
-  /** Why the slot is empty (shown, and listed by unresolved()). Required when `file` is absent. */
+  /** Present only when at least one file is in place. Without it the item renders as a placeholder slot. */
+  files?: PortfolioFile[];
+  /** Why the slot is empty (shown, and listed by unresolved()). Required when `files` is absent. */
   awaiting?: string;
   /** Set while Iris has not confirmed this is the right file. Shown, and listed by unresolved(). */
   assumed?: string;
@@ -51,7 +51,7 @@ export type Section = {
 export type Name = { display: string; assumed?: string };
 export type Photo = { src: string; alt: string } | { placeholder: string };
 
-/** Home page (requirement 1). */
+/** Home (requirement 1). */
 export const identity: { name: Name; photo: Photo; bio: Voiced; course: string } = {
   name: {
     display: "Gerairis (Iris) Matos",
@@ -83,7 +83,7 @@ export const sections: Section[] = [
         id: "reflection-paper",
         title: "Reflection Paper: “Time Aplenty”",
         meta: "ENC1101 Honors · Professor Melissa Schuck · Final draft",
-        file: { href: "/eportfolio/files/Matos_Reflection-Paper-Final.docx", format: "DOCX" },
+        files: [{ href: "/eportfolio/files/Matos_Reflection-Paper-Final.docx", format: "DOCX" }],
         assumed: "Two Reflection Paper files exist; this is the newer one. Iris to confirm it is the final.",
       },
       {
@@ -96,7 +96,7 @@ export const sections: Section[] = [
         id: "art-review",
         title: "Art Review: “Menhir” and “Posthuman Habitats 2”",
         meta: "The History of Art II (ARH 2051) · Professor Tyrus Clutter · Fall 2026",
-        file: { href: "/eportfolio/files/Matos_Art-Review_Menhir-and-Posthuman-Habitats-2.docx", format: "DOCX" },
+        files: [{ href: "/eportfolio/files/Matos_Art-Review_Menhir-and-Posthuman-Habitats-2.docx", format: "DOCX" }],
         assumed:
           "Iris to confirm this is the right non-ENC1101 work and that it is final. The file's header still reads “[Your Name]”.",
       },
@@ -115,30 +115,45 @@ export const sections: Section[] = [
         id: "colloquy",
         title: "Popular Resource Colloquy: “The First Story Gets In Free”",
         meta: "ENC1101 Honors · Written notes and questions for the group",
-        file: { href: "/eportfolio/files/Matos_Colloquy_The-First-Story-Gets-In-Free.pdf", format: "PDF" },
+        files: [{ href: "/eportfolio/files/Matos_Colloquy_The-First-Story-Gets-In-Free.pdf", format: "PDF" }],
         assumed: "Colloquy version 6 (newest). Iris to confirm it is the final, and whether slides or a handout exist.",
       },
       {
         id: "teaching-deck",
         title: "Teaching Presentation: slide deck",
         meta: "“From Imagination to Reality: the art of rapid prototyping”",
-        awaiting: "Being built tonight. Listed in 04-teaching-presentation/CHECKLIST.md under “Ready for ePortfolio” when done.",
+        files: [
+          { href: "/eportfolio/files/From-Imagination-to-Reality_slides.pdf", format: "PDF" },
+          { href: "/eportfolio/files/From-Imagination-to-Reality_slides.pptx", format: "PPTX" },
+        ],
+        assumed: "Draft deck: slides 3 and 15 carry DRAFT tags until Iris approves her own words and gives the name and date. Do not publish until Maquette marks the files final.",
       },
       {
         id: "teaching-outline",
         title: "Teaching Presentation: lecture outline",
         meta: "“From Imagination to Reality: the art of rapid prototyping”",
-        awaiting: "Being built tonight. Listed in 04-teaching-presentation/CHECKLIST.md under “Ready for ePortfolio” when done.",
+        files: [
+          { href: "/eportfolio/files/From-Imagination-to-Reality_lecture-outline.pdf", format: "PDF" },
+          { href: "/eportfolio/files/From-Imagination-to-Reality_lecture-outline.docx", format: "DOCX" },
+        ],
+        assumed: "Draft: same status as the slide deck. Wait for Maquette's “final”.",
       },
       {
         id: "teaching-activity",
         title: "Teaching Presentation: activity instructions",
         meta: "“From Imagination to Reality: the art of rapid prototyping”",
-        awaiting: "Being built tonight. Listed in 04-teaching-presentation/CHECKLIST.md under “Ready for ePortfolio” when done.",
+        files: [
+          { href: "/eportfolio/files/From-Imagination-to-Reality_activity-instructions.pdf", format: "PDF" },
+          { href: "/eportfolio/files/From-Imagination-to-Reality_activity-instructions.docx", format: "DOCX" },
+        ],
+        assumed: "Draft: same status as the slide deck. Wait for Maquette's “final”.",
       },
     ],
   },
 ];
+
+/** The paper-boat journey, now a separate route. */
+export const journey = { href: "/journey", label: "Take the paper boat journey" };
 
 export type Unresolved = { where: string; what: string };
 
@@ -153,7 +168,7 @@ export function unresolved(): Unresolved[] {
       out.push({ where: `${section.label} · annotation`, what: section.annotation.placeholder });
     }
     for (const item of section.items) {
-      if (!item.file) out.push({ where: `${section.label} · ${item.title}`, what: item.awaiting ?? "No file." });
+      if (!item.files) out.push({ where: `${section.label} · ${item.title}`, what: item.awaiting ?? "No file." });
       if (item.assumed) out.push({ where: `${section.label} · ${item.title}`, what: item.assumed });
     }
   }
@@ -170,8 +185,8 @@ export function invariantProblems(): string[] {
     for (const item of section.items) {
       if (ids.has(item.id)) problems.push(`duplicate id ${item.id}`);
       ids.add(item.id);
-      if (!item.file && !item.awaiting) problems.push(`${item.id}: no file and no 'awaiting' reason`);
-      if (item.file && item.awaiting) problems.push(`${item.id}: has a file but still says it is awaiting`);
+      if (!item.files && !item.awaiting) problems.push(`${item.id}: no files and no 'awaiting' reason`);
+      if (item.files && item.awaiting) problems.push(`${item.id}: has files but still says it is awaiting`);
     }
   }
   return problems;

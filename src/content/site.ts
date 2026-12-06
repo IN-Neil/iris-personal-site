@@ -158,9 +158,11 @@ export type SiteLink = {
   phones?: boolean;
 };
 
+/** The ePortfolio is the home page; the journey's ending links back to it. */
+export const portfolioLink: SiteLink = { label: "← Portfolio", href: "/", external: false };
+
 /** Public destinations; the supplied résumé is served unchanged. */
 export const links: SiteLink[] = [
-  { label: "ePortfolio", href: "/eportfolio", external: false },
   { label: "Resume", href: "/iris-student-resume.pdf", external: false },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/irisneil/", external: true },
   { label: "GitHub", href: "https://github.com/IN-Neil", external: true },

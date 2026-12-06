@@ -46,7 +46,9 @@ pnpm build      # writes the Cloudflare Pages export to out/
 
 | Area | Location |
 | --- | --- |
-| Page composition | `src/app/page.tsx` |
+| ePortfolio (home page) | `src/app/page.tsx`, `src/components/eportfolio/`, `src/content/eportfolio.ts` |
+| Journey page (`/journey`) | `src/app/journey/page.tsx` |
+| Design guide | `DESIGN.md` |
 | Metadata and search directives | `src/app/layout.tsx`, `public/robots.txt` |
 | Copy, milestones, profile links | `src/content/site.ts` |
 | Desktop scroll journey | `src/components/journey/Journey.tsx` |

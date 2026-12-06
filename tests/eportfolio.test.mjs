@@ -13,7 +13,7 @@ test('portfolio structure has no duplicate ids and no item without a file or a r
 test('every linked file exists in public/', () => {
   for (const section of sections) {
     for (const item of section.items) {
-      if (item.file) assert.ok(fs.existsSync(pub(item.file.href)), `${item.id}: ${item.file.href} is missing`);
+      for (const f of item.files ?? []) assert.ok(fs.existsSync(pub(f.href)), `${item.id}: ${f.href} is missing`);
     }
   }
 });
@@ -32,7 +32,7 @@ test('unresolved() lists exactly the things the data declares as unconfirmed', (
       (n, s) =>
         n +
         ('placeholder' in s.annotation ? 1 : 0) +
-        s.items.reduce((m, i) => m + (i.file ? 0 : 1) + (i.assumed ? 1 : 0), 0),
+        s.items.reduce((m, i) => m + (i.files ? 0 : 1) + (i.assumed ? 1 : 0), 0),
       0,
     );
   assert.equal(list.length, declared);
