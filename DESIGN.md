@@ -79,6 +79,21 @@ Two faces only, both loaded in `layout.tsx` and mapped in `@theme`:
 - **Motion**: slow and small (`twinkle`, `bob`, `drift`). Everything honors `prefers-reduced-motion` (the media query at the end of the Motion section turns animations off). New animations must be added to that list.
 - **Sound**: ambient audio exists only on the journey page, opt-in (starts muted). Never autoplay sound on the portfolio.
 
+## Writing: cards, covers, tags, article text
+
+The Writing section (`/writing`, `/writing/[slug]`) is a card grid on the same starry night as the portfolio home
+(`Shell`: `Sky` + nav + `Sea`). Every piece is declared once in `src/content/writing.ts`; the grid, the pages and
+the home-page rows all derive from it.
+
+- **Card** (`src/components/writing/Cards.tsx`): square corners, `border border-mist/20` (hover `border-mist/60`), `bg-night/70`, no shadow, no radius. Cover on top, then title (serif, `font-semibold`, 1.2rem; featured 1.5rem to 1.9rem), one-line summary (`text-mist/75`, 0.95rem), then date (pixel label, `text-mist/60`) and tags. The whole card is one link (stretched title link, `after:absolute after:inset-0`).
+- **Featured card**: one per list, full width, cover left and text right from `md`. Only shown when no tag filter is active.
+- **Grid**: 1 column on phones, 2 at `md`, 3 at `lg`, `gap-6`. Newest first after the featured card.
+- **Tag chip**: `font-pixel text-[0.68rem] uppercase tracking-[0.1em]`, 1px border, square. Accent per tag from `tagAccent` in `writing.ts` (surf, sandstone, peach, moss, shell; neutral mist for the rest). Every tag in use needs an entry (a test checks it).
+- **Filter chips**: the link-button style, `aria-pressed`; the active one inverts to `bg-mist text-night`. The filter lives in the URL hash (`/writing#ENC1101`).
+- **Covers** (`src/components/writing/Cover.tsx`): 16:9, a 128×72 grid, `shape-rendering: crispEdges`. Night background, seeded stars, a stepped sea strip along the bottom, and one motif drawn from palette colors or existing sprites (clock, tile stone, speech bubbles, light bulb, moon, lighthouse, cabin). No photos, no gradients, no new colors. New motifs go in that file, built from `palette`.
+- **Article text** (`.prose-night` in `globals.css`): serif 1.1rem / 1.75, `max-width: 40rem`; headings inside a piece use the pixel face, quietly; links `surf`; quotes get the sandstone rule. Iris's text is rendered as she wrote it (the markdown files are copied verbatim by `tools/sync-writing.mjs`).
+- **Sample cards** are dashed `poppy` with a SAMPLE chip and never ship (`pnpm ship-check` fails while any exist).
+
 ## Placeholders (ePortfolio build)
 
 Anything unconfirmed renders as a **dashed `poppy` outline** with a pixel label saying what is missing

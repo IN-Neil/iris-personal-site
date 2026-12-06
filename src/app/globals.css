@@ -578,3 +578,84 @@ body {
     opacity: 0.6;
   }
 }
+
+/* ---- Article text (the /writing/[slug] pages) --------------------------- */
+
+/*
+ * Iris's own writing, rendered from markdown. Serif, short lines, quiet headings in the
+ * pixel face, hairlines instead of boxes. Same tokens as the rest of the site.
+ */
+.prose-night {
+  max-width: 40rem;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--color-mist) 90%, transparent);
+  overflow-wrap: anywhere;
+}
+.prose-night > * + * {
+  margin-top: 1.1rem;
+}
+.prose-night h1,
+.prose-night h2,
+.prose-night h3,
+.prose-night h4 {
+  margin-top: 2.5rem;
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-mist);
+  -webkit-font-smoothing: none;
+}
+.prose-night h1,
+.prose-night h2 {
+  font-size: 1.5rem;
+}
+.prose-night h3,
+.prose-night h4 {
+  font-size: 1.15rem;
+}
+.prose-night strong {
+  color: var(--color-mist);
+  font-weight: 600;
+}
+.prose-night a {
+  color: var(--color-surf);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-night a:hover {
+  color: var(--color-mist);
+}
+.prose-night ul,
+.prose-night ol {
+  padding-left: 1.4rem;
+}
+.prose-night ul {
+  list-style: square;
+}
+.prose-night ol {
+  list-style: decimal;
+}
+.prose-night li + li {
+  margin-top: 0.35rem;
+}
+.prose-night li > ul,
+.prose-night li > ol {
+  margin-top: 0.35rem;
+}
+.prose-night blockquote {
+  border-left: 2px solid color-mix(in srgb, var(--color-sandstone) 70%, transparent);
+  padding-left: 1.2rem;
+  color: color-mix(in srgb, var(--color-mist) 75%, transparent);
+}
+.prose-night hr {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-mist) 20%, transparent);
+  margin-block: 2rem;
+}
+@media (max-width: 767px) {
+  .prose-night {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}

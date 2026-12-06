@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Item, Voiced } from "@/content/eportfolio";
+import { monthYear, type Piece, type Voiced } from "@/content/writing";
 
 const pixelLabel = "font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60 md:text-[0.78rem]";
 
@@ -103,21 +103,27 @@ export function Annotation({ value }: { value: Voiced }) {
   );
 }
 
-export function WorkItem({ item }: { item: Item }) {
+/** A row on the home page. Links to the piece's page; shows one or two files inline. */
+export function WorkItem({ piece }: { piece: Piece }) {
+  const inline = piece.files && piece.files.length <= 2 ? piece.files : [];
   return (
     <li className="border-t border-mist/20 py-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8">
         <div className="min-w-0">
-          <h3 className="font-serif text-[1.2rem] leading-snug text-mist md:text-[1.3rem]">{item.title}</h3>
-          <p className="mt-1 text-[0.95rem] leading-relaxed text-mist/60">{item.meta}</p>
-          {item.assumed && <Marker>Assumed · {item.assumed}</Marker>}
-          {!item.files && <Marker>Placeholder · {item.awaiting}</Marker>}
+          <h3 className="font-serif text-[1.2rem] leading-snug text-mist md:text-[1.3rem]">{piece.title}</h3>
+          <p className="mt-1 text-[0.95rem] leading-relaxed text-mist/60">
+            {piece.meta}{piece.date && ` · ${monthYear(piece.date)}`}
+          </p>
+          {piece.sample && <Marker>Sample · made-up content, never ships</Marker>}
+          {piece.assumed && <Marker>Assumed · {piece.assumed}</Marker>}
+          {piece.awaiting && <Marker>Placeholder · {piece.awaiting}</Marker>}
         </div>
-        {item.files && (
+        {!piece.awaiting && (
           <div className="flex shrink-0 flex-wrap gap-2 self-start">
-            {item.files.map((file) => (
+            <LinkButton href={`/writing/${piece.slug}`}>{piece.hasText ? "Read →" : "View →"}</LinkButton>
+            {inline.map((file) => (
               <LinkButton key={file.href} href={file.href} download>
-                Open {file.format}
+                {file.format}
               </LinkButton>
             ))}
           </div>
