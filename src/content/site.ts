@@ -160,6 +160,7 @@ export type SiteLink = {
 
 /** Public destinations; the supplied résumé is served unchanged. */
 export const links: SiteLink[] = [
+  { label: "ePortfolio", href: "/eportfolio", external: false },
   { label: "Resume", href: "/iris-student-resume.pdf", external: false },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/irisneil/", external: true },
   { label: "GitHub", href: "https://github.com/IN-Neil", external: true },
