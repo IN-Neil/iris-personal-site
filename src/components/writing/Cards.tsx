@@ -2,7 +2,7 @@ import Link from "next/link";
 import { monthYear, tagAccent, tagFallback, type Piece } from "@/content/writing";
 import { Cover } from "./Cover";
 
-export const chipBase = "inline-flex items-center border px-2 py-0.5 font-pixel text-[0.68rem] uppercase tracking-[0.1em]";
+export const chipBase = "inline-flex items-center border px-2 py-0.5 font-serif text-[0.85rem] tracking-[0.02em]";
 
 export function TagChip({ tag }: { tag: string }) {
   return <span className={`${chipBase} ${tagAccent[tag] ?? tagFallback}`}>{tag}</span>;
@@ -27,7 +27,7 @@ export function PieceCard({ piece, featured = false }: { piece: Piece; featured?
     <article className={`${cardBase} ${border} ${layout}`}>
       <Cover kind={piece.cover} seed={piece.slug} className={featured ? "md:h-full md:aspect-auto md:min-h-[16rem]" : ""} />
       <div className={`flex flex-1 flex-col gap-3 ${featured ? "p-5 md:p-8" : "p-5"}`}>
-        {featured && <p className="font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60">Featured</p>}
+        {featured && <p className="font-serif text-[1rem] tracking-[0.02em] text-mist/75">Featured</p>}
         <h3 className={`font-serif font-semibold text-mist ${title}`}>
           {piece.awaiting ? (
             piece.title
@@ -41,7 +41,7 @@ export function PieceCard({ piece, featured = false }: { piece: Piece; featured?
           {piece.awaiting ? `Placeholder · ${piece.awaiting}` : piece.summary}
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2">
-          {piece.date && <span className="font-pixel text-[0.68rem] uppercase tracking-[0.1em] text-mist/60">{monthYear(piece.date)}</span>}
+          {piece.date && <span className="font-serif text-[1rem] tracking-[0.02em] text-mist/75">{monthYear(piece.date)}</span>}
           {piece.sample && <SampleChip />}
           {piece.tags.map((tag) => (
             <TagChip key={tag} tag={tag} />

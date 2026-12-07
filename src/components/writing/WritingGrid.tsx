@@ -5,7 +5,7 @@ import { allTags, newestFirst, type Piece } from "@/content/writing";
 import { PieceCard } from "./Cards";
 
 const chip =
-  "inline-flex min-h-11 items-center gap-2 border px-3 py-1.5 font-pixel text-[0.78rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
+  "inline-flex min-h-11 items-center gap-2 border px-3 py-1.5 font-serif text-[1rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
 
 /** Filter chips plus the card grid: one featured card, then the rest, newest first. */
 /** The active filter lives in the URL hash (/writing#ENC1101), so it can be linked to. */
@@ -42,7 +42,7 @@ export function WritingGrid({ pieces }: { pieces: Piece[] }) {
           onClick={() => choose(null)}
           className={`${chip} ${active === null ? "border-mist bg-mist text-night" : "border-mist/40 text-mist hover:border-mist"}`}
         >
-          All <span className="text-[0.68rem] opacity-70">{pieces.length}</span>
+          All <span className="text-[0.85rem] opacity-70">{pieces.length}</span>
         </button>
         {tags.map((tag) => {
           const count = pieces.filter((p) => p.tags.includes(tag)).length;
@@ -54,13 +54,13 @@ export function WritingGrid({ pieces }: { pieces: Piece[] }) {
               onClick={() => choose(tag)}
               className={`${chip} ${active === tag ? "border-mist bg-mist text-night" : "border-mist/40 text-mist hover:border-mist"}`}
             >
-              {tag} <span className="text-[0.68rem] opacity-70">{count}</span>
+              {tag} <span className="text-[0.85rem] opacity-70">{count}</span>
             </button>
           );
         })}
       </div>
 
-      <p aria-live="polite" className="mt-4 font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60">
+      <p aria-live="polite" className="mt-4 font-serif text-[1rem] tracking-[0.02em] text-mist/75">
         {active ? `${shown.length} tagged ${active}` : `${pieces.length} pieces`}
       </p>
 

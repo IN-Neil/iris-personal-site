@@ -12,7 +12,7 @@ export function Sea({ children }: { children?: React.ReactNode }) {
   return (
     <div className="relative mt-24 md:mt-32">
       <div className="mx-auto flex max-w-[64rem] flex-col items-start gap-5 px-5 pb-0 md:px-10">
-        <p className="font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60 md:text-[0.78rem]">One more thing</p>
+        <p className="font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]">One more thing</p>
         <p className="max-w-[28rem] text-[1.05rem] leading-[1.6] text-mist/90 md:text-[1.1rem]">
           This site also holds a story, told as a paper boat’s night crossing.
         </p>

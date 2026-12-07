@@ -69,12 +69,6 @@ export const sections: Section[] = [
   },
 ];
 
-/** The /writing page is a page too, so it needs its own annotation (requirement 4). */
-export const writingAnnotation: Voiced = voiced(
-  "annotation-writing",
-  "Reflective annotation for the Writing page: what Iris learned from writing and presenting all of this, in Iris's voice.",
-);
-
 /** Home-section rows come from the one list of pieces: the featured one first, then newest first. Samples never appear. */
 export const itemsFor = (id: Section["id"]): Piece[] =>
   newestFirst(pieces.filter((p) => p.section === id && !p.sample)).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
@@ -101,7 +95,6 @@ export function unresolved(): Unresolved[] {
   for (const section of sections) {
     if ("placeholder" in section.annotation) out.push({ where: `${section.label} · annotation`, what: section.annotation.placeholder });
   }
-  if ("placeholder" in writingAnnotation) out.push({ where: "Writing · annotation", what: writingAnnotation.placeholder });
   for (const piece of pieces) {
     if (piece.sample) out.push({ where: `Writing · ${piece.title}`, what: "SAMPLE piece with made-up content. Remove it before shipping." });
     if (piece.awaiting) out.push({ where: `Writing · ${piece.title}`, what: piece.awaiting });

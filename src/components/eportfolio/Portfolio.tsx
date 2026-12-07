@@ -4,7 +4,7 @@ import { Cover } from "@/components/writing/Cover";
 import { identity, itemsFor, sections } from "@/content/eportfolio";
 import { links } from "@/content/site";
 
-const pixelLabel = "font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60 md:text-[0.78rem]";
+const pixelLabel = "font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]";
 
 /** The ePortfolio home: Home, Major assignments, Colloquy & Teaching Presentation, each with its reflection. */
 export function Portfolio() {

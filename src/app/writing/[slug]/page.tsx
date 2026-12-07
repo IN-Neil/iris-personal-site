@@ -28,7 +28,7 @@ export default async function PiecePage({ params }: Props) {
       current="/writing"
       label="Writing"
       footer={
-        <p className="font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60 md:text-[0.78rem]">
+        <p className="font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]">
           <PixelText text={identity.name.display} /> · {identity.course}
         </p>
       }
@@ -37,14 +37,14 @@ export default async function PiecePage({ params }: Props) {
         <article className="mt-10 md:mt-16">
           <Link
             href="/writing"
-            className="inline-flex min-h-11 items-center font-pixel text-[0.78rem] uppercase tracking-[0.1em] text-mist/75 hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy"
+            className="inline-flex min-h-11 items-center font-serif text-[1rem] tracking-[0.02em] text-mist/75 hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy"
           >
             ← All writing
           </Link>
 
           <header className="mt-4 max-w-[48rem]">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              {piece.date && <span className="font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60">{monthYear(piece.date)}</span>}
+              {piece.date && <span className="font-serif text-[1rem] tracking-[0.02em] text-mist/75">{monthYear(piece.date)}</span>}
               {piece.sample && <SampleChip />}
               {piece.tags.map((tag) => (
                 <TagChip key={tag} tag={tag} />

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { identity, sections, unresolved, invariantProblems, writingAnnotation, itemsFor } from '../src/content/eportfolio.ts';
+import { identity, sections, unresolved, invariantProblems, itemsFor } from '../src/content/eportfolio.ts';
 import { pieces, pagePieces, allTags, tagAccent, monthYear, reflectionFor } from '../src/content/writing.ts';
 
 const root = path.join(import.meta.dirname, '..');
@@ -36,9 +36,8 @@ test('every tag in use has an accent, so chips never fall back by accident', () 
   for (const tag of allTags()) assert.ok(tag in tagAccent, `no accent for tag ${tag}`);
 });
 
-test('every section and the Writing page carry an annotation slot, and every home section lists pieces', () => {
+test('every home section carries an annotation slot and lists pieces', () => {
   for (const s of sections) assert.ok(s.annotation, `${s.id} has no annotation slot`);
-  assert.ok(writingAnnotation);
   for (const s of sections.filter((x) => x.id !== 'home')) assert.ok(itemsFor(s.id).length > 0, `${s.id} lists nothing`);
 });
 
@@ -52,7 +51,6 @@ test('unresolved() counts exactly what the data declares', () => {
     (identity.name.assumed ? 1 : 0) +
     ('placeholder' in identity.bio ? 1 : 0) +
     sections.filter((s) => 'placeholder' in s.annotation).length +
-    ('placeholder' in writingAnnotation ? 1 : 0) +
     pieces.reduce(
       (n, p) =>
         n +

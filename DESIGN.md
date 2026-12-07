@@ -50,12 +50,12 @@ dark radial glow behind the words).
 Two faces only, both loaded in `layout.tsx` and mapped in `@theme`:
 
 - **Piazzolla** (`font-serif`, also `font-sans`): everything you read. Body is `1.05rem` / `leading-[1.6]` on phones, `1.1rem` from `md`, always `max-w` ~27 to 40 rem so lines stay short. Secondary text `0.95rem`, `text-mist/60` to `/75`.
-- **Pixelify Sans** (`font-pixel`): short things only. Labels, headings, names, buttons.
-  - Label: `font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60` (`md:text-[0.78rem]`).
+- **Pixelify Sans** (`font-pixel`): **big headings only** (page titles, the name, section headings: 1.5rem and up). It is a display face, hard to read when small.
   - Heading: `font-pixel text-[1.5rem] font-medium leading-[1.3] text-mist` (`md:text-[1.8rem]`).
   - Big title / name: `font-pixel font-bold leading-none`, `clamp()` sized (journey title `clamp(4rem,11vw,8.5rem)`).
-  - Button text: `font-pixel text-[0.8rem]`.
-  - **Never** set a paragraph in the pixel font. **Never** use it for text longer than a line or two.
+  - **Everything small is Piazzolla (serif), at a readable size:** body, summaries, dates, tags, filter chips, nav, labels, captions, buttons, notes. Never set anything under 1.5rem in the pixel font.
+  - Small recipes (portfolio and writing pages): label/caption/date/nav `font-serif text-[1rem] tracking-[0.02em] text-mist/75` (sentence case, not all caps); button and filter chip `font-serif text-[1rem] font-medium`; tag chip `font-serif text-[0.85rem]`.
+  - The paper-boat journey (`/journey`) is its own scene and keeps its pixel captions; don't copy them onto portfolio pages.
   - Pixelify draws `(` `)` like braces. Render parentheses in the serif face (see `src/components/eportfolio/Parts.tsx` `PixelText`).
 - `.font-pixel` turns off font smoothing on purpose. Don't undo it.
 - Headings use sentence case ("Major assignments"), labels are uppercase. No bold paragraphs, no italics for emphasis in UI, no emoji.
@@ -71,8 +71,8 @@ Two faces only, both loaded in `layout.tsx` and mapped in `@theme`:
 
 ## Components and motifs
 
-- **Link button** (the only button): `inline-flex min-h-11 items-center gap-2 border border-mist/50 px-3 py-1.5 font-pixel text-[0.8rem] text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy`. Square corners. External links get a small `↗`, downloads `↓`.
-- **Reflection** (annotation): a `border-l-2 border-sandstone/70 pl-5` block with a pixel label "Reflection" above serif text.
+- **Link button** (the only button): `inline-flex min-h-11 items-center gap-2 border border-mist/50 px-3 py-1.5 font-serif text-[1rem] font-medium text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy`. Square corners. External links get a small `↗`, downloads `↓`.
+- **Reflection** (annotation): a `border-l-2 border-sandstone/70 pl-5` block with a serif label "Reflection" above serif text.
 - **Pixel art**: always `<Pixel name="…">` (nearest-neighbour scaling via the `.pixel` class). Never smooth, blur, recolor or crop a sprite. Sprites are Iris's original art (`ASSETS_LICENSE.md`).
 - **Motifs**: the paper boat with a candle (`boatLit`), the moon, cloud banks, stars (twinkle), stepped sea crests (`waveDataUri(color, foam)` + `.sea-crest` drifting), the dock with the parent, child and android, the lighthouse. A page may use them as quiet scenery; it should not add new characters.
 - **Sea divider**: a band of `ocean` / `surf` with a drifting crest, used to end a page or section, with the boat bobbing on it (`.boat` + `bob`).
@@ -85,18 +85,18 @@ The Writing section (`/writing`, `/writing/[slug]`) is a card grid on the same s
 (`Shell`: `Sky` + nav + `Sea`). Every piece is declared once in `src/content/writing.ts`; the grid, the pages and
 the home-page rows all derive from it.
 
-- **Card** (`src/components/writing/Cards.tsx`): square corners, `border border-mist/20` (hover `border-mist/60`), `bg-night/70`, no shadow, no radius. Cover on top, then title (serif, `font-semibold`, 1.2rem; featured 1.5rem to 1.9rem), one-line summary (`text-mist/75`, 0.95rem), then date (pixel label, `text-mist/60`) and tags. The whole card is one link (stretched title link, `after:absolute after:inset-0`).
+- **Card** (`src/components/writing/Cards.tsx`): square corners, `border border-mist/20` (hover `border-mist/60`), `bg-night/70`, no shadow, no radius. Cover on top, then title (serif, `font-semibold`, 1.2rem; featured 1.5rem to 1.9rem), one-line summary (`text-mist/75`, 0.95rem), then date (serif, `text-mist/70`) and tags. The whole card is one link (stretched title link, `after:absolute after:inset-0`).
 - **Featured card**: one per list, full width, cover left and text right from `md`. Only shown when no tag filter is active.
 - **Grid**: 1 column on phones, 2 at `md`, 3 at `lg`, `gap-6`. Newest first after the featured card.
-- **Tag chip**: `font-pixel text-[0.68rem] uppercase tracking-[0.1em]`, 1px border, square. Accent per tag from `tagAccent` in `writing.ts` (surf, sandstone, peach, moss, shell; neutral mist for the rest). Every tag in use needs an entry (a test checks it).
+- **Tag chip**: serif `text-[0.85rem]`, 1px border, square. Accent per tag from `tagAccent` in `writing.ts` (surf, sandstone, peach, moss, shell; neutral mist for the rest). Every tag in use needs an entry (a test checks it).
 - **Filter chips**: the link-button style, `aria-pressed`; the active one inverts to `bg-mist text-night`. The filter lives in the URL hash (`/writing#ENC1101`).
 - **Covers** (`src/components/writing/Cover.tsx`): 16:9, a 128×72 grid, `shape-rendering: crispEdges`. Night background, seeded stars, a stepped sea strip along the bottom, and one motif drawn from palette colors or existing sprites (clock, tile stone, speech bubbles, light bulb, moon, lighthouse, cabin). No photos, no gradients, no new colors. New motifs go in that file, built from `palette`.
-- **Article text** (`.prose-night` in `globals.css`): serif 1.1rem / 1.75, `max-width: 40rem`; headings inside a piece use the pixel face, quietly; links `surf`; quotes get the sandstone rule. Iris's text is rendered as she wrote it (the markdown files are copied verbatim by `tools/sync-writing.mjs`).
+- **Article text** (`.prose-night` in `globals.css`): serif 1.1rem / 1.75, `max-width: 40rem`; headings inside a piece are serif semibold; links `surf`; quotes get the sandstone rule. Iris's text is rendered as she wrote it (the markdown files are copied verbatim by `tools/sync-writing.mjs`).
 - **Sample cards** are dashed `poppy` with a SAMPLE chip and never ship (`pnpm ship-check` fails while any exist).
 
 ## Placeholders (ePortfolio build)
 
-Anything unconfirmed renders as a **dashed `poppy` outline** with a pixel label saying what is missing
+Anything unconfirmed renders as a **dashed `poppy` outline** with a serif label saying what is missing
 ("Placeholder", "Assumed"). This is the only use of `poppy` besides focus. A "Draft build" box on the page
 lists them all. They all come from `unresolved()` in `src/content/eportfolio.ts`, and `pnpm ship-check`
 fails while any remain. **Nothing publishes with a marker on it.**
@@ -117,7 +117,7 @@ approved voice text through `02-eportfolio/tools/sync-voice.mjs` →
 ## Don't
 
 - Don't add colors, fonts, shadows, rounded corners, gradients (other than sky/sea), glassmorphism or stock icons.
-- Don't set paragraphs in the pixel font, or center long text.
+- Don't set anything small (under 1.5rem) in the pixel font, and don't center long text.
 - Don't restyle, recolor or reflow the paper-boat journey (`/journey`) or change its words from a portfolio task.
 - Don't invent a fact or a sentence about Iris, or edit her papers; link the file as written.
 - Don't use `poppy` for anything but alerts and focus.

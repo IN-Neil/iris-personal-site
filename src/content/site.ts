@@ -26,7 +26,7 @@ export type Chapter = {
 
 export const person = {
   name: "Iris Matos",
-  role: "Psychology student",
+  role: "Digital Media student",
   focus: "human–AI interaction",
   interests: [
     "human–AI interaction",
@@ -103,16 +103,12 @@ export const chapters: Chapter[] = [
     question: "What does a community of humans and AI look like?",
     heading: "Wondering about community",
     body:
-      "As I built more, I became more curious about the people around the technology. I discussed a possible path into cyberpsychology with a program director and joined the Social Psychology Club because I wanted to understand the human side of these systems too.",
+      "As I built more, I became more curious about the people around the technology. I discussed a possible path into cyberpsychology with a program director because I wanted to understand the human side of these systems too.",
     itemsTitle: "Along the way",
     items: [
       {
         title: "Cyberpsychology aim",
         note: "A possible path I discussed with a program director at Albizu University.",
-      },
-      {
-        title: "Social Psychology Club",
-        note: "Vice President",
       },
     ],
   },

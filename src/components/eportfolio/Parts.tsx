@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { monthYear, type Piece, type Voiced } from "@/content/writing";
 
-const pixelLabel = "font-pixel text-[0.72rem] uppercase tracking-[0.14em] text-mist/60 md:text-[0.78rem]";
+const pixelLabel = "font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]";
 
 export const buttonClass =
-  "inline-flex min-h-11 items-center gap-2 border border-mist/50 px-3 py-1.5 font-pixel text-[0.8rem] text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
+  "inline-flex min-h-11 items-center gap-2 border border-mist/50 px-3 py-1.5 font-serif text-[1rem] font-medium text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
 
 /** The site's one button (DESIGN.md "Link button"). Internal href uses Link; external opens a new tab. */
 export function LinkButton({
@@ -65,7 +65,7 @@ export function PixelText({ text }: { text: string }) {
 /** Shown wherever something is not confirmed yet. Disappears with the thing it marks. */
 export function Marker({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-2 inline-block border border-dashed border-poppy/70 px-2 py-1 font-pixel text-[0.72rem] uppercase tracking-[0.1em] text-poppy">
+    <p className="mt-2 inline-block border border-dashed border-poppy/70 px-2 py-1 font-serif text-[1rem] tracking-[0.02em] text-poppy">
       {children}
     </p>
   );
