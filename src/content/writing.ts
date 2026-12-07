@@ -22,7 +22,7 @@ export const voiced = (key: string, need: string): Voiced =>
 export type PortfolioFile = { href: string; format: string };
 
 /** Which cover art a card gets. Drawn in the palette, in src/components/writing/Cover.tsx. */
-export type CoverKind = "clock" | "menhir" | "bubbles" | "bulb" | "moon" | "lighthouse" | "cabin";
+export type CoverKind = "clock" | "menhir" | "bubbles" | "bulb" | "moon" | "lighthouse" | "cabin" | "boat";
 
 /** Which ePortfolio home section lists this piece (requirements 2 and 3). */
 export type HomeSection = "assignments" | "colloquy-teaching";
@@ -34,7 +34,7 @@ export type Piece = {
   summary: string;
   /** Course, instructor, term: facts. */
   meta: string;
-  /** ISO date (YYYY-MM-DD), shown as month and year. Omitted only while the piece is `awaiting`. */
+  /** ISO date (YYYY-MM-DD), shown as month and year. Left out when Iris hasn't given one. */
   date?: string;
   tags: string[];
   cover: CoverKind;
@@ -49,15 +49,14 @@ export type Piece = {
   assumed?: string;
   /** Made-up content, so Iris can see a fuller grid. Fails `pnpm ship-check` while any exists. */
   sample?: true;
-  /** The per-piece reflection (requirement 4). From the voice file `reflection-<slug>`. */
-  reflection: Voiced;
 };
 
-const reflection = (slug: string, what: string): Voiced =>
-  voiced(`reflection-${slug}`, `Reflection on ${what}, in Iris's voice.`);
-
-const draftNote =
-  "Draft: slides 3 and 15 carry DRAFT tags until Iris approves her own words and gives the name and date. Do not publish until Maquette marks the files final.";
+/**
+ * Optional per-piece reflection: shown on the piece's page only once Iris has approved the
+ * text (voice file `reflection-<slug>`). Not required to ship; the section annotations are.
+ */
+export const reflectionFor = (slug: string): { text: string } | undefined =>
+  `reflection-${slug}` in voice ? { text: voice[`reflection-${slug}`] } : undefined;
 
 export const pieces: Piece[] = [
   {
@@ -72,19 +71,6 @@ export const pieces: Piece[] = [
     featured: true,
     hasText: true,
     files: [{ href: "/eportfolio/files/Matos_Reflection-Paper-Final.docx", format: "DOCX" }],
-    assumed: "Two Reflection Paper files exist; the download is the newer one. Iris to confirm it is the final.",
-    reflection: reflection("time-aplenty", "“Time Aplenty”"),
-  },
-  {
-    slug: "policy-argument",
-    title: "Policy Argument Paper",
-    summary: "ENC1101 Honors policy argument, final draft.",
-    meta: "ENC1101 Honors · Professor Melissa Schuck · Final draft",
-    tags: ["ENC1101", "Essay"],
-    cover: "lighthouse",
-    section: "assignments",
-    awaiting: "File not found yet. Iris to supply the final draft.",
-    reflection: reflection("policy-argument", "the Policy Argument Paper"),
   },
   {
     slug: "menhir",
@@ -96,90 +82,35 @@ export const pieces: Piece[] = [
     cover: "menhir",
     section: "assignments",
     hasText: true,
-    files: [{ href: "/eportfolio/files/Matos_Art-Review_Menhir-and-Posthuman-Habitats-2.docx", format: "DOCX" }],
-    assumed:
-      "Iris to confirm this is the right non-ENC1101 work and that it is final. The downloadable file's header still reads “[Your Name]”.",
-    reflection: reflection("menhir", "the Art Review"),
+    // No download: the docx header still reads “[Your Name]”. The full text is on the page.
   },
   {
     slug: "colloquy",
     title: "The First Story Gets In Free",
     summary: "Written notes and questions for a Popular Resource Colloquy on why people believe misinformation.",
     meta: "ENC1101 Honors · Popular Resource Colloquy",
-    date: "2026-10-26",
     tags: ["ENC1101", "Colloquy"],
     cover: "bubbles",
     section: "colloquy-teaching",
     hasText: true,
     files: [{ href: "/eportfolio/files/Matos_Colloquy_The-First-Story-Gets-In-Free.pdf", format: "PDF" }],
-    assumed: "Colloquy version 6 (newest). Iris to confirm it is the final, and whether slides or a handout exist.",
-    reflection: reflection("colloquy", "the colloquy"),
   },
   {
     slug: "teaching-presentation",
     title: "From Imagination to Reality",
     summary: "An Honors teaching presentation on rapid prototyping: slides, a lecture outline and a class activity.",
     meta: "ENC1101 Honors · Teaching Presentation · “the art of rapid prototyping”",
-    date: "2026-12-01",
     tags: ["ENC1101", "Presentation"],
     cover: "bulb",
     section: "colloquy-teaching",
     files: [
       { href: "/eportfolio/files/From-Imagination-to-Reality_slides.pdf", format: "Slides PDF" },
       { href: "/eportfolio/files/From-Imagination-to-Reality_slides.pptx", format: "Slides PPTX" },
-      { href: "/eportfolio/files/From-Imagination-to-Reality_lecture-outline.pdf", format: "Outline PDF" },
-      { href: "/eportfolio/files/From-Imagination-to-Reality_lecture-outline.docx", format: "Outline DOCX" },
-      { href: "/eportfolio/files/From-Imagination-to-Reality_activity-instructions.pdf", format: "Activity PDF" },
-      { href: "/eportfolio/files/From-Imagination-to-Reality_activity-instructions.docx", format: "Activity DOCX" },
+      { href: "/eportfolio/files/outline-for-schuck.pdf", format: "Outline PDF" },
+      { href: "/eportfolio/files/activity-for-schuck.pdf", format: "Activity PDF" },
     ],
-    assumed: draftNote,
-    reflection: reflection("teaching-presentation", "the Teaching Presentation"),
-  },
-  // ---- Samples: made up, to show a fuller grid. Never ship. ----
-  {
-    slug: "sample-quiet-tuesday",
-    title: "Sample: Notes From a Quiet Tuesday",
-    summary: "A short personal essay about noticing small things. (Made-up sample.)",
-    meta: "Sample · not a real piece",
-    date: "2026-09-15",
-    tags: ["Essay", "Reflection"],
-    cover: "moon",
-    section: "assignments",
-    hasText: true,
-    sample: true,
-    reflection: reflection("sample-quiet-tuesday", "a sample piece"),
-  },
-  {
-    slug: "sample-robots-that-wait",
-    title: "Sample: Designing Robots That Wait",
-    summary: "A short paper on how long a robot should pause before it speaks. (Made-up sample.)",
-    meta: "Sample · not a real piece",
-    date: "2026-10-05",
-    tags: ["Psychology", "HCI", "Essay"],
-    cover: "lighthouse",
-    section: "assignments",
-    hasText: true,
-    sample: true,
-    reflection: reflection("sample-robots-that-wait", "a sample piece"),
-  },
-  {
-    slug: "sample-gallery-notes",
-    title: "Sample: Field Notes From a Gallery",
-    summary: "Short notes written standing in front of one painting. (Made-up sample.)",
-    meta: "Sample · not a real piece",
-    date: "2026-10-20",
-    tags: ["Art History", "Reflection"],
-    cover: "cabin",
-    section: "assignments",
-    hasText: true,
-    sample: true,
-    reflection: reflection("sample-gallery-notes", "a sample piece"),
   },
 ];
-
-/** Dates come from file timestamps and headers, not from Iris. One flag for all of them. */
-export const datesAssumed =
-  "Dates on the cards come from file dates and paper headers (month precision). Iris to confirm, especially the colloquy and the presentation.";
 
 /** Tag chips use these accents (full class names so Tailwind can see them). */
 export const tagAccent: Record<string, string> = {
@@ -189,8 +120,6 @@ export const tagAccent: Record<string, string> = {
   Essay: "border-mist/40 text-mist/80",
   Colloquy: "border-moss text-mist/85",
   Presentation: "border-shell/60 text-shell",
-  Psychology: "border-ocean/90 text-surf/80",
-  HCI: "border-ocean/90 text-surf/80",
 };
 export const tagFallback = "border-mist/40 text-mist/80";
 

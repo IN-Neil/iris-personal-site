@@ -135,6 +135,7 @@ const scenes: Record<CoverKind, () => R[]> = {
   moon: () => [],
   lighthouse: () => [],
   cabin: () => [],
+  boat: () => [],
 };
 
 export function Cover({ kind, seed, className = "" }: { kind: CoverKind; seed: string; className?: string }) {
@@ -156,6 +157,13 @@ export function Cover({ kind, seed, className = "" }: { kind: CoverKind; seed: s
         <>
           <div className="absolute left-[14%] top-[7%] w-[10%]"><Pixel name="moon" /></div>
           <div className="absolute bottom-[8%] left-[58%] w-[12%]"><Pixel name="lighthouse" /></div>
+        </>
+      )}
+      {kind === "boat" && (
+        <>
+          <div className="absolute left-[8%] top-[10%] w-[34%] opacity-40"><Pixel name="cloudBank" /></div>
+          <div className="absolute left-[68%] top-[12%] w-[14%]"><Pixel name="moon" /></div>
+          <div className="boat absolute bottom-[10%] left-[30%] w-[34%]"><Pixel name="boatLit" /></div>
         </>
       )}
       {kind === "cabin" && (

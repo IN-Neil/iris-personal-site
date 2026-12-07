@@ -1,5 +1,6 @@
-import { Annotation, LinkButton, Marker, PixelText, VoicedText, WorkItem } from "@/components/eportfolio/Parts";
+import { Annotation, LinkButton, PixelText, VoicedText, WorkItem } from "@/components/eportfolio/Parts";
 import { Shell } from "@/components/eportfolio/Shell";
+import { Cover } from "@/components/writing/Cover";
 import { identity, itemsFor, sections } from "@/content/eportfolio";
 import { links } from "@/content/site";
 
@@ -22,30 +23,11 @@ export function Portfolio() {
     >
       <main className="relative mx-auto w-full max-w-[64rem] px-5 md:px-10">
         <section id="home" aria-labelledby="home-heading" className="mt-12 scroll-mt-6 md:mt-20">
-          <div className="grid gap-8 md:grid-cols-[17rem_1fr] md:gap-12">
-            <div>
-              {"src" in identity.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={identity.photo.src}
-                  alt={identity.photo.alt}
-                  className="aspect-[4/5] w-full max-w-[11rem] border border-mist/30 object-cover md:max-w-[17rem]"
-                />
-              ) : (
-                <div
-                  role="img"
-                  aria-label="Photo placeholder"
-                  className="flex aspect-[4/5] w-full max-w-[11rem] items-center justify-center border border-dashed border-poppy/70 bg-night/60 p-4 text-center md:max-w-[17rem]"
-                >
-                  <span className="font-pixel text-[0.78rem] uppercase tracking-[0.1em] text-poppy">Photo placeholder</span>
-                </div>
-              )}
-            </div>
+          <div className="grid gap-10 md:grid-cols-[1fr_20rem] md:items-center md:gap-12">
             <div>
               <h1 id="home-heading" className="font-pixel text-[clamp(2rem,6vw,3.6rem)] font-bold leading-[1.1] text-mist">
                 <PixelText text={identity.name.display} />
               </h1>
-              {identity.name.assumed && <Marker>Assumed · {identity.name.assumed}</Marker>}
               <div className="mt-6">
                 <VoicedText value={identity.bio} className="max-w-[36rem] text-[1.1rem] leading-[1.65] text-mist/90 md:text-[1.2rem]" />
               </div>
@@ -58,6 +40,8 @@ export function Portfolio() {
                 ))}
               </nav>
             </div>
+            {/* A pixel scene from the site in place of a photo (Iris keeps photos of herself off the web). */}
+            <Cover kind="boat" seed="home" className="max-w-[20rem] border border-mist/20" />
           </div>
           <Annotation value={home.annotation} />
         </section>

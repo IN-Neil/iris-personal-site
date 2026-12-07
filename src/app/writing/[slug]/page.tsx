@@ -5,7 +5,7 @@ import { Shell } from "@/components/eportfolio/Shell";
 import { PieceCard, SampleChip, TagChip } from "@/components/writing/Cards";
 import { Cover } from "@/components/writing/Cover";
 import { identity } from "@/content/eportfolio";
-import { bySlug, monthYear, newestFirst, pagePieces } from "@/content/writing";
+import { bySlug, monthYear, newestFirst, pagePieces, reflectionFor } from "@/content/writing";
 import { renderBody } from "@/lib/writing-body";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -77,9 +77,11 @@ export default async function PiecePage({ params }: Props) {
             </div>
           )}
 
-          <div className="mt-12 max-w-[48rem]">
-            <Annotation value={piece.reflection} />
-          </div>
+          {reflectionFor(piece.slug) && (
+            <div className="mt-12 max-w-[48rem]">
+              <Annotation value={reflectionFor(piece.slug)!} />
+            </div>
+          )}
         </article>
 
         {more.length > 0 && (

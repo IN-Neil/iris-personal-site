@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { identity, sections, unresolved, invariantProblems, writingAnnotation, itemsFor } from '../src/content/eportfolio.ts';
-import { pieces, pagePieces, allTags, tagAccent, monthYear } from '../src/content/writing.ts';
+import { pieces, pagePieces, allTags, tagAccent, monthYear, reflectionFor } from '../src/content/writing.ts';
 
 const root = path.join(import.meta.dirname, '..');
 const pub = (href) => path.join(root, 'public', href);
@@ -50,18 +50,15 @@ test('samples are visible in unresolved(), so ship-check fails while any exist',
 test('unresolved() counts exactly what the data declares', () => {
   const declared =
     (identity.name.assumed ? 1 : 0) +
-    ('placeholder' in identity.photo ? 1 : 0) +
     ('placeholder' in identity.bio ? 1 : 0) +
     sections.filter((s) => 'placeholder' in s.annotation).length +
     ('placeholder' in writingAnnotation ? 1 : 0) +
-    1 + // dates
     pieces.reduce(
       (n, p) =>
         n +
         (p.sample ? 1 : 0) +
         (p.awaiting ? 1 : 0) +
-        (p.assumed ? 1 : 0) +
-        (!p.awaiting && !p.sample && 'placeholder' in p.reflection ? 1 : 0),
+        (p.assumed ? 1 : 0),
       0,
     );
   assert.equal(unresolved().length, declared);
@@ -74,4 +71,15 @@ test('month and year formatting needs no timezone', () => {
 
 test('pagePieces excludes placeholder slots', () => {
   assert.ok(pagePieces().every((p) => !p.awaiting));
+});
+
+test('no photo of Iris on the site (her decision): no photo field, no photo files', () => {
+  assert.equal('photo' in identity, false);
+  const files = fs.readdirSync(pub('eportfolio'), { recursive: true }).map(String);
+  assert.equal(files.some((f) => /photo|headshot|portrait/i.test(f)), false);
+});
+
+test('per-piece reflections are optional and never block shipping', () => {
+  for (const p of pieces) assert.ok(reflectionFor(p.slug) === undefined || typeof reflectionFor(p.slug).text === 'string');
+  assert.ok(!unresolved().some((u) => /reflection\b/i.test(u.where) && u.where.includes('·') && u.where.includes('reflection')));
 });

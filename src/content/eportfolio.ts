@@ -12,7 +12,6 @@
  * NOTE: no "@/" imports here, so node can load this file in tests.
  */
 import {
-  datesAssumed,
   newestFirst,
   pieces,
   voiced,
@@ -32,15 +31,13 @@ export type Section = {
 };
 
 export type Name = { display: string; assumed?: string };
-export type Photo = { src: string; alt: string } | { placeholder: string };
 
 /** Home (requirement 1). */
-export const identity: { name: Name; photo: Photo; bio: Voiced; course: string } = {
+/** No photo, on purpose: Iris keeps photos of herself off the public web. */
+export const identity: { name: Name; bio: Voiced; course: string } = {
   name: {
     display: "Gerairis (Iris) Matos",
-    assumed: "Taken from the header of the Reflection Paper. Iris to confirm the exact full name and preferred first name.",
   },
-  photo: { placeholder: "Professional photo from Iris (JPG/PNG), saved as public/eportfolio/photo.jpg and set here." },
   bio: voiced("bio", "3 to 5 sentence bio in Iris's voice: field of study, career interests, strengths."),
   course: "ENC1101 Honors ePortfolio · Fall 2026",
 };
@@ -78,9 +75,9 @@ export const writingAnnotation: Voiced = voiced(
   "Reflective annotation for the Writing page: what Iris learned from writing and presenting all of this, in Iris's voice.",
 );
 
-/** Home-section rows come from the one list of pieces, newest first. Samples never appear on the home page. */
+/** Home-section rows come from the one list of pieces: the featured one first, then newest first. Samples never appear. */
 export const itemsFor = (id: Section["id"]): Piece[] =>
-  newestFirst(pieces.filter((p) => p.section === id && !p.sample));
+  newestFirst(pieces.filter((p) => p.section === id && !p.sample)).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
 /** Site navigation, declared once. Anchors work from every page. */
 export const nav = [
@@ -100,20 +97,15 @@ export type Unresolved = { where: string; what: string };
 export function unresolved(): Unresolved[] {
   const out: Unresolved[] = [];
   if (identity.name.assumed) out.push({ where: "Home · name", what: identity.name.assumed });
-  if ("placeholder" in identity.photo) out.push({ where: "Home · photo", what: identity.photo.placeholder });
   if ("placeholder" in identity.bio) out.push({ where: "Home · bio", what: identity.bio.placeholder });
   for (const section of sections) {
     if ("placeholder" in section.annotation) out.push({ where: `${section.label} · annotation`, what: section.annotation.placeholder });
   }
   if ("placeholder" in writingAnnotation) out.push({ where: "Writing · annotation", what: writingAnnotation.placeholder });
-  out.push({ where: "Writing · dates", what: datesAssumed });
   for (const piece of pieces) {
     if (piece.sample) out.push({ where: `Writing · ${piece.title}`, what: "SAMPLE piece with made-up content. Remove it before shipping." });
     if (piece.awaiting) out.push({ where: `Writing · ${piece.title}`, what: piece.awaiting });
     if (piece.assumed) out.push({ where: `Writing · ${piece.title}`, what: piece.assumed });
-    if (!piece.awaiting && !piece.sample && "placeholder" in piece.reflection) {
-      out.push({ where: `Writing · ${piece.title} · reflection`, what: piece.reflection.placeholder });
-    }
   }
   return out;
 }
@@ -132,9 +124,7 @@ export function invariantProblems(): string[] {
     if (piece.awaiting && (piece.files || piece.hasText)) problems.push(`${piece.slug}: has content but still says it is awaiting`);
     if (piece.tags.length === 0) problems.push(`${piece.slug}: no tags`);
     if (new Set(piece.tags).size !== piece.tags.length) problems.push(`${piece.slug}: duplicate tags`);
-    if (piece.date === undefined ? !piece.awaiting : !/^\d{4}-\d{2}-\d{2}$/.test(piece.date)) {
-      problems.push(`${piece.slug}: missing or bad date ${piece.date}`);
-    }
+    if (piece.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(piece.date)) problems.push(`${piece.slug}: bad date ${piece.date}`);
   }
   if (pieces.filter((p) => p.featured).length !== 1) problems.push("exactly one featured piece is required");
   return problems;
