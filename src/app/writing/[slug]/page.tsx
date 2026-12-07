@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Kicker, LinkButton, Marker } from "@/components/eportfolio/Parts";
-import { PixelArt } from "@/components/eportfolio/PixelArt";
+import { Cover } from "@/components/writing/Cover";
 import { Shell } from "@/components/eportfolio/Shell";
 import { MiniCard } from "@/components/writing/Cards";
 import { ReadingProgress } from "@/components/writing/ReadingProgress";
@@ -58,28 +58,15 @@ export default async function PiecePage({ params }: Props) {
             {piece.assumed && <Marker>Assumed · {piece.assumed}</Marker>}
           </header>
 
-          <figure className="mt-12">
-            {piece.scene ? (
-              <>
-                <div className="h-[200px] overflow-hidden border border-rule md:h-[300px]">
-                  <PixelArt name={piece.scene.art} />
-                </div>
-                <figcaption className="flex flex-wrap justify-between gap-x-6 gap-y-2 pt-3.5 text-[16px] leading-[1.5] text-dim">
-                  <span>{piece.scene.caption}</span>
-                  {piece.scene.note && (
-                    <span className="flex items-center gap-2.5">
-                      <span aria-hidden="true" className="label inline-flex h-3.5 w-3.5 items-center justify-center border border-dash !text-[10px] !tracking-normal">
-                        i
-                      </span>
-                      {piece.scene.note}
-                    </span>
-                  )}
-                </figcaption>
-              </>
-            ) : (
-              <div className="aspect-[16/9] max-w-[560px] overflow-hidden border border-rule">
-                <PixelArt name={piece.cover} />
-              </div>
+          <figure className="mt-12 max-w-[720px]">
+            <Cover piece={piece} className="aspect-[16/9] border border-rule" />
+            {piece.coverNote && (
+              <figcaption className="flex items-center gap-2.5 pt-3.5 text-[16px] leading-[1.5] text-dim">
+                <span aria-hidden="true" className="label inline-flex h-3.5 w-3.5 flex-none items-center justify-center border border-dash !text-[10px] !tracking-normal">
+                  i
+                </span>
+                {piece.coverNote}
+              </figcaption>
             )}
           </figure>
 

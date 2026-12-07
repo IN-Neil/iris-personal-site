@@ -71,7 +71,7 @@ Three faces, all loaded in `src/app/layout.tsx` and mapped in `globals.css` `@th
 ## Components and motifs
 
 - **Buttons**: outline button = `label` (Silkscreen 12px) in `paper`, `border border-dash px-4 py-2`, min height 44px, hover border `paper`; external links get `↗`, downloads `↓`. The one solid call to action ("Take the paper boat journey →") is `bg-paper text-page`, padding 16px 22px. Square corners, no shadows. Focus ring: `outline-poppy`.
-- **Reflection** (annotation): a `border-l-2 border-amber pl-7` block with an amber Silkscreen label "Reflection" above Alegreya text.
+- **Reflection** (section, on the home page): one block below all of a section's cards: a 2px amber top rule, a Silkscreen amber label "Reflection · [section]" with an 8px square, then one paragraph in one column, 20px / 1.65, `max-width: 42rem`.
 - **Pixel art**: always `<Pixel name="…">` (nearest-neighbour scaling via the `.pixel` class). Never smooth, blur, recolor or crop a sprite. Sprites are Iris's original art (`ASSETS_LICENSE.md`).
 - **Motifs**: the paper boat with a candle (`boatLit`), the moon, cloud banks, stars (twinkle), stepped sea crests (`waveDataUri(color, foam)` + `.sea-crest` drifting), the dock with the parent, child and android, the lighthouse. A page may use them as quiet scenery; it should not add new characters.
 - **Sea divider**: a band of `ocean` / `surf` with a drifting crest, used to end a page or section, with the boat bobbing on it (`.boat` + `bob`).
@@ -85,9 +85,20 @@ Three faces, all loaded in `src/app/layout.tsx` and mapped in `globals.css` `@th
 - **Index**: label, 112px title, 22px subtitle, a legend of courses (10px colored squares), a hairline, then the featured card and a grid `repeat(auto-fit, minmax(300px, 1fr))` with 24px gaps.
 - **Featured card**: 1px `rule` border, cover (7 parts, min height 380px, right border) and text (5 parts, padding 48px), kicker, 48px title, 21px summary, call to action. **Card**: cover 16:9 with a bottom border, 24px padding, kicker, 27px title, 18px summary, call to action pinned to the bottom. Hover: border `#6b7896` and the call to action turns `paper`. The whole card is one link.
 - **Kicker**: a 10px square in the course color, the course in that color, a dot, the kind ("Reflection essay").
-- **Article**: sticky-free two columns: 220px left (← All writing, "In this review" list with 8px amber squares, filled for the first), text column; reading-progress track (4px, `sky` fill, paper boat marker) under the header; meta kicker, 60px title, 25px subtitle, 17px meta, a wide scene (300px) with caption and note, body (`.article-body`: 21px paragraphs, 28px Pixelify headings with amber square, a 34px italic pull-quote with a 4px amber rule), "End of …" row, then "Keep reading" mini cards (168px cover beside the text).
-- **Covers** are the mock-ups' pixel scenes, not photos: hourglass, standing stone, speech bubbles, light bulb. No photos of Iris anywhere.
+- **Article**: sticky-free two columns: 220px left (← All writing, "In this review" list with 8px amber squares, filled for the first), text column; reading-progress track (4px, `sky` fill, paper boat marker) under the header; meta kicker, 60px title, 25px subtitle, 17px meta, the piece's thumbnail (16:9, max 720px) with a one-line note, body (`.article-body`: 21px paragraphs, 28px Pixelify headings with amber square, a 34px italic pull-quote with a 4px amber rule), "End of …" row, then "Keep reading" mini cards (168px cover beside the text).
+- **Covers**: see "Thumbnails" below. One component, `src/components/writing/Cover.tsx`, draws a piece's thumbnail on the home cards, the /writing cards, "Keep reading" and the article page; nothing else draws covers.
 - Mock-up details Iris left out on purpose: the "A note from Iris" aside, and the photo placeholder inside the article. Don't add them.
+
+## Thumbnails (the Nocturne guide)
+
+Source of truth: `02-eportfolio/mockups/thumbnail-guide/Nocturne-guide.dc.html` (Iris's design guide). Every piece gets **one night scene**: the same sky, the same moon, one object that stands for the piece. The four scenes in use are the guide's set and are identical to the home mock-up's covers (`tools/extract-mockup-art.py` checks that and writes them to `src/content/mockup-art.ts` as `nocturneTime`, `nocturneMenhir`, `nocturneColloquy`, `nocturneTeaching`). A piece's scene is its `cover` field in `src/content/writing.ts`.
+
+- 128 × 72 px, 16:9, nearest-neighbour only (`shape-rendering: crispEdges`); exports at 4× and 8×. Never smooth the scaling.
+- 1 Sky: four flat bands, darkest on top: `#141c2c #1a2336 #1e283d #26324b`. No gradients or dithering. 2 Moon: radius 6 at (106, 14) with a dotted halo, same spot on every thumbnail, the only light. 3 Stars: 1px, mostly dim, a few bright; keep a clear ring around the moon and the object. 4 Horizon: always at y 44 with a low far ridge in `#141c2c`. 5 Ground: one per piece (field, sea or dunes), darker toward the horizon. 6 Object: the one thing the piece is about; at most 45% of the width, middle or right third; dark on its left, a cream rim on its right. 7 Shadow: falls to the lower left, away from the moon. 8 Walker: a 3 × 7 px figure for scale, usually lower left.
+- Palette, site colors only: sky above; stone `#2a3142 #4a5163 #6f7484 #a59c90 #d6cfc3`; sand `#5b3b2a #8a5a3d #b07a58 #d9a07a #f0c9a2`; moss `#1f3330 #2c4a3e #3f6350 #5b7f61 #7d9470`; sea `#2b3a5a #34476e #3e5684 #5a76a8`; cream `#8f8a84 #c9c0b2 #ece6dc`; accents `#6aa6c8 #f2c58f #d0603f` (at most one warm accent, like a flame or a lantern).
+- Process for a new piece: name the single object in one sentence; pick the ground; block silhouettes (sky, ridge, ground, object, walker); light with three tones per material plus a cream rim on the right; export.
+- Plate (title label in the art, Silkscreen 11px, 2px cream border): only when the image stands alone (share images, the journey page). **Off on Writing cards, the home cards and article pages**, because the title is right next to it.
+- Don't: gradients, anti-aliased edges, pure-black outlines, text inside the art; don't move the moon, add a second light, or let the object touch the frame.
 
 ## Placeholders (ePortfolio build)
 

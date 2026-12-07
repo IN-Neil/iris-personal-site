@@ -1,15 +1,13 @@
 import Link from "next/link";
 import { Kicker } from "@/components/eportfolio/Parts";
-import { PixelArt } from "@/components/eportfolio/PixelArt";
+import { Cover } from "@/components/writing/Cover";
 import type { Piece } from "@/content/writing";
 
 /** The big card at the top of /writing (mock-up: cover 7 parts, text 5 parts). */
 export function FeaturedCard({ piece }: { piece: Piece }) {
   return (
     <article className="folio-card relative flex flex-wrap border border-rule">
-      <div className="min-h-[260px] flex-[7_1_460px] overflow-hidden border-rule md:min-h-[380px] md:border-r">
-        <PixelArt name={piece.cover} />
-      </div>
+      <Cover piece={piece} className="min-h-[260px] flex-[7_1_460px] border-rule md:min-h-[380px] md:border-r" />
       <div className="flex flex-[5_1_340px] flex-col justify-center gap-5 px-6 py-10 md:px-12 md:pb-11 md:pt-12">
         <Kicker piece={piece} />
         <h2 className="text-[36px] font-bold leading-[1.08] text-paper md:text-[48px]">
@@ -28,9 +26,7 @@ export function FeaturedCard({ piece }: { piece: Piece }) {
 export function PieceCard({ piece }: { piece: Piece }) {
   return (
     <article className="folio-card relative flex min-w-0 flex-col border border-rule bg-page">
-      <div className="aspect-[16/9] overflow-hidden border-b border-rule">
-        <PixelArt name={piece.cover} />
-      </div>
+      <Cover piece={piece} className="aspect-[16/9] border-b border-rule" />
       <div className="flex flex-grow flex-col gap-3.5 px-6 pb-[22px] pt-6">
         <Kicker piece={piece} />
         <h3 className="text-[27px] font-bold leading-[1.2] text-paper">
@@ -49,9 +45,7 @@ export function PieceCard({ piece }: { piece: Piece }) {
 export function MiniCard({ piece }: { piece: Piece }) {
   return (
     <article className="folio-card relative flex min-w-0 items-stretch border border-rule">
-      <div className="w-[120px] flex-none overflow-hidden border-r border-rule md:w-[168px]">
-        <PixelArt name={piece.cover} />
-      </div>
+      <Cover piece={piece} className="w-[120px] flex-none border-r border-rule md:w-[168px]" />
       <div className="flex min-w-0 flex-col justify-center gap-2.5 px-6 py-5">
         <Kicker piece={piece} />
         <span className="text-[23px] font-bold leading-[1.25] text-paper">

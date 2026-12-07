@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PixelArt } from "@/components/eportfolio/PixelArt";
+import { Cover } from "@/components/writing/Cover";
 import { courseAccent, type Piece, type Voiced } from "@/content/writing";
 
 /** The outline button (links to files, elsewhere, and between pages). Silkscreen label, hairline border. */
@@ -88,6 +88,7 @@ export function VoicedText({ value, className }: { value: Voiced; className?: st
   }
   return (
     <div className={className}>
+      {value.draft && <Marker>Draft · not approved by Iris yet (preview only)</Marker>}
       {value.text.split(/\n{2,}/).map((paragraph, i) => (
         <p key={i} className={i === 0 ? "" : "mt-4"}>
           {paragraph}
@@ -97,7 +98,7 @@ export function VoicedText({ value, className }: { value: Voiced; className?: st
   );
 }
 
-/** A section's reflection (home mock-up): amber top rule, a label, the text in two columns when it has two paragraphs. */
+/** A section's reflection: one block below all the section's cards, a label and one paragraph at reading width. */
 export function SectionReflection({ label, value }: { label: string; value: Voiced }) {
   return (
     <div className="flex flex-col gap-4 border-t-2 border-amber pt-7">
@@ -108,12 +109,9 @@ export function SectionReflection({ label, value }: { label: string; value: Voic
       {"placeholder" in value ? (
         <VoicedText value={value} />
       ) : (
-        <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
-          {value.text.split(/\n{2,}/).map((paragraph, i) => (
-            <p key={i} className="text-[18px] leading-[1.6] text-copy">
-              {paragraph}
-            </p>
-          ))}
+        <div className="max-w-[42rem]">
+          {value.draft && <Marker>Draft · not approved by Iris yet (preview only)</Marker>}
+          <p className="mt-3 text-[20px] leading-[1.65] text-copy">{value.text}</p>
         </div>
       )}
     </div>
@@ -142,9 +140,7 @@ export function HomeCard({ piece }: { piece: Piece }) {
   const inline = piece.files && piece.files.length <= 2 ? piece.files : [];
   return (
     <article className="flex min-w-0 flex-col border border-rule">
-      <div className="aspect-[16/9] overflow-hidden border-b border-rule">
-        <PixelArt name={piece.home.cover} />
-      </div>
+      <Cover piece={piece} className="aspect-[16/9] border-b border-rule" />
       <div className="flex flex-grow flex-col gap-3 p-6">
         <div className="label flex flex-wrap items-center gap-x-2.5">
           <span className={`h-2.5 w-2.5 flex-none ${accent.bg}`} />

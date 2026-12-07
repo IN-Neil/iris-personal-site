@@ -44,8 +44,8 @@ test('every home section carries an annotation slot and lists pieces', () => {
 test('unresolved() counts exactly what the data declares', () => {
   const declared =
     (identity.name.assumed ? 1 : 0) +
-    ('placeholder' in identity.bio ? 1 : 0) +
-    sections.filter((s) => 'placeholder' in s.annotation).length +
+    ('placeholder' in identity.bio || identity.bio.draft ? 1 : 0) +
+    sections.filter((s) => 'placeholder' in s.annotation || s.annotation.draft).length +
     pieces.reduce(
       (n, p) =>
         n +
@@ -73,4 +73,10 @@ test('no photo of Iris on the site (her decision): no photo field, no photo file
 test('only the two section reflections exist: no home reflection, no per-piece reflection', () => {
   assert.deepEqual(sections.map((s) => s.id), ['assignments', 'colloquy-teaching']);
   for (const p of pieces) assert.equal('reflection' in p, false);
+});
+
+test('draft text (preview builds only) is never approved text: it always shows up in unresolved()', () => {
+  for (const s of sections) {
+    if ('text' in s.annotation && s.annotation.draft) assert.ok(unresolved().some((u) => u.where.startsWith(s.label)), `${s.id} draft not listed`);
+  }
 });

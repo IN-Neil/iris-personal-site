@@ -87,8 +87,10 @@ export function unresolved(): Unresolved[] {
   const out: Unresolved[] = [];
   if (identity.name.assumed) out.push({ where: "Home · name", what: identity.name.assumed });
   if ("placeholder" in identity.bio) out.push({ where: "Home · bio", what: identity.bio.placeholder });
+  else if (identity.bio.draft) out.push({ where: "Home · bio", what: "Shown as a DRAFT for preview. Iris has not approved this text yet." });
   for (const section of sections) {
     if ("placeholder" in section.annotation) out.push({ where: `${section.label} · annotation`, what: section.annotation.placeholder });
+    else if (section.annotation.draft) out.push({ where: `${section.label} · annotation`, what: "Shown as a DRAFT for preview. Iris has not approved this text yet." });
   }
   for (const piece of pieces) {
     if (piece.assumed) out.push({ where: `Writing · ${piece.title}`, what: piece.assumed });

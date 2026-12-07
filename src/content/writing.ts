@@ -13,16 +13,17 @@
  *
  * NOTE: no "@/" imports and no fs here, so node can load this file in tests.
  */
-import { voice } from "./eportfolio-voice.generated.ts";
+import { draftVoice, voice } from "./eportfolio-voice.generated.ts";
 
-export type Voiced = { text: string } | { placeholder: string };
+/** Approved text, a preview-only draft (never ships: unresolved() lists it), or a marked placeholder. */
+export type Voiced = { text: string; draft?: true } | { placeholder: string };
 export const voiced = (key: string, need: string): Voiced =>
-  key in voice ? { text: voice[key] } : { placeholder: need };
+  key in voice ? { text: voice[key] } : key in draftVoice ? { text: draftVoice[key], draft: true } : { placeholder: need };
 
 export type PortfolioFile = { href: string; format: string };
 
-/** Cover art for the card, from the design mock-ups (src/content/mockup-art.ts). */
-export type CoverKind = "hourglass" | "menhir" | "bubbles" | "bulb";
+/** Which Nocturne thumbnail a piece has (src/content/mockup-art.ts; style guide in mockups/thumbnail-guide). One per piece, used everywhere. */
+export type CoverKind = "nocturneTime" | "nocturneMenhir" | "nocturneColloquy" | "nocturneTeaching";
 
 /** The course a piece belongs to. Its accent color is declared once, in `courseAccent`. */
 export type Course = "ENC 1101" | "ARH 2051";
@@ -49,13 +50,13 @@ export type Piece = {
   featured?: boolean;
   /** Full text is in src/content/writing/<slug>.md. Without it the page shows summary and files only. */
   hasText?: boolean;
-  /** A wide scene above the text, with a caption (the article mock-up). Without it the card art is used. */
-  scene?: { art: "menhirPair"; caption: string; note?: string };
+  /** A note shown under the cover on the piece's page. */
+  coverNote?: string;
   /** A line from the text, set large after the first section (verbatim from the piece). */
   pullQuote?: string;
   files?: PortfolioFile[];
   /** How the piece reads on the home page card (from the home mock-up). */
-  home: { kind: string; meta: string; cover: "homeTime" | "homeMenhir" | "homeColloquy" | "homeTeaching" };
+  home: { kind: string; meta: string };
   /** Not yet confirmed by Iris. Shown on the piece, listed by unresolved(). */
   assumed?: string;
 };
@@ -63,7 +64,7 @@ export type Piece = {
 export const pieces: Piece[] = [
   {
     slug: "time-aplenty",
-    home: { kind: "Reflection paper", meta: "Professor Melissa Schuck · Final draft", cover: "homeTime" },
+    home: { kind: "Reflection paper", meta: "Professor Melissa Schuck · Final draft" },
     title: "Time Aplenty",
     summary: "A reflection essay on time management, ADHD and executive function, built from research and from daily life.",
     meta: "ENC1101 Honors · Professor Melissa Schuck · Reflection Paper, final draft",
@@ -71,7 +72,7 @@ export const pieces: Piece[] = [
     course: "ENC 1101",
     kind: "Reflection essay",
     cta: "Read the essay",
-    cover: "hourglass",
+    cover: "nocturneTime",
     section: "assignments",
     featured: true,
     hasText: true,
@@ -79,7 +80,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: "menhir",
-    home: { kind: "Art review", meta: "The History of Art II · Professor Tyrus Clutter", cover: "homeMenhir" },
+    home: { kind: "Art review", meta: "The History of Art II · Professor Tyrus Clutter" },
     title: "“Menhir” and “Posthuman Habitats 2”",
     summary: "Two sculptures at the Webber Gallery: one built from stoneware tiles, one woven from strands.",
     meta: "The History of Art II (ARH 2051) · Professor Tyrus Clutter · Fall 2026",
@@ -87,12 +88,8 @@ export const pieces: Piece[] = [
     course: "ARH 2051",
     kind: "Art review",
     cta: "Read the review",
-    cover: "menhir",
-    scene: {
-      art: "menhirPair",
-      caption: "Left, the standing stone. Right, the nest.",
-      note: "Final text as submitted. Section titles added for reading.",
-    },
+    cover: "nocturneMenhir",
+    coverNote: "Final text as submitted. Section titles added for reading.",
     pullQuote: "Something was here and made this for a reason.",
     section: "assignments",
     hasText: true,
@@ -100,28 +97,28 @@ export const pieces: Piece[] = [
   },
   {
     slug: "colloquy",
-    home: { kind: "Colloquy", meta: "Popular Resource Colloquy", cover: "homeColloquy" },
+    home: { kind: "Colloquy", meta: "Popular Resource Colloquy" },
     title: "The First Story Gets In Free",
     summary: "Written notes and questions for a Popular Resource Colloquy on why people believe misinformation.",
     meta: "ENC1101 Honors · Popular Resource Colloquy",
     course: "ENC 1101",
     kind: "Colloquy notes",
     cta: "Read the notes",
-    cover: "bubbles",
+    cover: "nocturneColloquy",
     section: "colloquy-teaching",
     hasText: true,
     files: [{ href: "/eportfolio/files/Matos_Colloquy_The-First-Story-Gets-In-Free.pdf", format: "PDF" }],
   },
   {
     slug: "teaching-presentation",
-    home: { kind: "Teaching presentation", meta: "The art of rapid prototyping", cover: "homeTeaching" },
+    home: { kind: "Teaching presentation", meta: "The art of rapid prototyping" },
     title: "From Imagination to Reality",
     summary: "An Honors teaching presentation on rapid prototyping: slides, a lecture outline and a class activity.",
     meta: "ENC1101 Honors · Teaching Presentation · “the art of rapid prototyping”",
     course: "ENC 1101",
     kind: "Teaching presentation",
     cta: "See the presentation",
-    cover: "bulb",
+    cover: "nocturneTeaching",
     section: "colloquy-teaching",
     files: [
       { href: "/eportfolio/files/From-Imagination-to-Reality_slides.pdf", format: "Slides PDF" },
@@ -156,3 +153,4 @@ export function monthYear(iso: string): string {
 /** Newest first. */
 export const newestFirst = (list: Piece[]): Piece[] =>
   [...list].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+
