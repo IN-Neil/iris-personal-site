@@ -37,7 +37,7 @@ export type Name = { display: string; assumed?: string };
 /** No photo, on purpose: Iris keeps photos of herself off the public web. */
 export const identity: { name: Name; bio: Voiced; course: string } = {
   name: {
-    display: "Gerairis (Iris) Matos",
+    display: "Iris Matos",
   },
   bio: voiced("bio", "3 to 5 sentence bio in Iris's voice: field of study, career interests, strengths."),
   course: "ENC 1101 Honors ePortfolio · Fall 2026",

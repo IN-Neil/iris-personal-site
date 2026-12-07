@@ -80,3 +80,7 @@ test('draft text (preview builds only) is never approved text: it always shows u
     if ('text' in s.annotation && s.annotation.draft) assert.ok(unresolved().some((u) => u.where.startsWith(s.label)), `${s.id} draft not listed`);
   }
 });
+
+test('the visible name is "Iris Matos" (her decision)', () => {
+  assert.equal(identity.name.display, 'Iris Matos');
+});

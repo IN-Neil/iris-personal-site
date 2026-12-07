@@ -1,4 +1,5 @@
-import { HomeCard, LinkSolid, PixelText, SectionReflection, VoicedText } from "@/components/eportfolio/Parts";
+import { HomeCard, LinkSolid, PixelText, VoicedText } from "@/components/eportfolio/Parts";
+import { ReflectionToggle } from "@/components/eportfolio/ReflectionToggle";
 import { Shell } from "@/components/eportfolio/Shell";
 import { identity, itemsFor, sections } from "@/content/eportfolio";
 
@@ -27,15 +28,12 @@ export function Portfolio() {
         <div className="flex flex-col gap-24">
           {sections.map((section) => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="flex scroll-mt-6 flex-col gap-6">
-              <h2 id={`${section.id}-heading`} className="font-pixel text-[clamp(1.75rem,4vw,2.25rem)] font-medium leading-[1.1] text-paper">
-                {section.heading}
-              </h2>
+              <ReflectionToggle id={section.id} heading={section.heading} value={section.annotation} />
               <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
                 {itemsFor(section.id).map((piece) => (
                   <HomeCard key={piece.slug} piece={piece} />
                 ))}
               </div>
-              <SectionReflection label={section.label} value={section.annotation} />
             </section>
           ))}
         </div>

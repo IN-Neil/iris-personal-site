@@ -98,26 +98,6 @@ export function VoicedText({ value, className }: { value: Voiced; className?: st
   );
 }
 
-/** A section's reflection: one block below all the section's cards, a label and one paragraph at reading width. */
-export function SectionReflection({ label, value }: { label: string; value: Voiced }) {
-  return (
-    <div className="flex flex-col gap-4 border-t-2 border-amber pt-7">
-      <span className="label flex items-center gap-2.5 !text-amber">
-        <span aria-hidden="true" className="h-2 w-2 bg-amber" />
-        Reflection · {label}
-      </span>
-      {"placeholder" in value ? (
-        <VoicedText value={value} />
-      ) : (
-        <div className="max-w-[42rem]">
-          {value.draft && <Marker>Draft · not approved by Iris yet (preview only)</Marker>}
-          <p className="mt-3 text-[20px] leading-[1.65] text-copy">{value.text}</p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /** The small "● ENC 1101 · Reflection essay" line above a title. */
 export function Kicker({ piece, extra }: { piece: Piece; extra?: string }) {
   const accent = courseAccent[piece.course];
