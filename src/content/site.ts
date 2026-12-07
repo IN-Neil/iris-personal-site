@@ -160,7 +160,6 @@ export const portfolioLink: SiteLink = { label: "← Portfolio", href: "/", exte
 /** Public destinations; the supplied résumé is served unchanged. */
 export const links: SiteLink[] = [
   { label: "Resume", href: "/iris-student-resume.pdf", external: false },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/irisneil/", external: true },
   { label: "GitHub", href: "https://github.com/IN-Neil", external: true },
   { label: "Six Ways to See One File", href: "https://claude.ai/code/artifact/ab3d5b14-97c7-4337-9413-e7a7f9d156be", external: true, phones: false },
 ];

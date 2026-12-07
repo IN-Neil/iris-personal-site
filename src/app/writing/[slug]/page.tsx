@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Annotation, Kicker, LinkButton, Marker } from "@/components/eportfolio/Parts";
+import { Kicker, LinkButton, Marker } from "@/components/eportfolio/Parts";
 import { PixelArt } from "@/components/eportfolio/PixelArt";
 import { Shell } from "@/components/eportfolio/Shell";
 import { MiniCard } from "@/components/writing/Cards";
 import { ReadingProgress } from "@/components/writing/ReadingProgress";
 import { identity } from "@/content/eportfolio";
-import { bySlug, monthYear, newestFirst, pagePieces, pieces, reflectionFor } from "@/content/writing";
+import { bySlug, monthYear, newestFirst, pagePieces, pieces } from "@/content/writing";
 import { renderBody } from "@/lib/writing-body";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,7 +24,6 @@ export default async function PiecePage({ params }: Props) {
   const body = piece.hasText ? renderBody(piece.slug, piece.pullQuote) : null;
   const toc = body && body.headings.length > 1 ? body.headings : [];
   const more = newestFirst(pieces.filter((p) => p.slug !== piece.slug)).slice(0, 2);
-  const reflection = reflectionFor(piece.slug);
 
   return (
     <Shell current="/writing" belowHeader={<ReadingProgress />}>
@@ -95,12 +94,6 @@ export default async function PiecePage({ params }: Props) {
           )}
 
           {body && <div className="article-body" dangerouslySetInnerHTML={{ __html: body.html }} />}
-
-          {reflection && (
-            <div className="mt-14 max-w-[700px]">
-              <Annotation value={reflection} />
-            </div>
-          )}
 
           <div className="mt-[72px] flex max-w-[700px] flex-wrap items-center justify-between gap-4 border-t border-rule pt-7">
             <span className="label">End of {piece.kind.toLowerCase()}</span>

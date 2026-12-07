@@ -24,7 +24,7 @@ import {
 export type { Piece, Voiced };
 
 export type Section = {
-  id: "home" | HomeSection;
+  id: HomeSection;
   label: string;
   heading: string;
   /** The reflective annotation for this section (requirement 4). */
@@ -40,16 +40,10 @@ export const identity: { name: Name; bio: Voiced; course: string } = {
     display: "Gerairis (Iris) Matos",
   },
   bio: voiced("bio", "3 to 5 sentence bio in Iris's voice: field of study, career interests, strengths."),
-  course: "ENC1101 Honors ePortfolio · Fall 2026",
+  course: "ENC 1101 Honors ePortfolio · Fall 2026",
 };
 
 export const sections: Section[] = [
-  {
-    id: "home",
-    label: "Home",
-    heading: "Hello",
-    annotation: voiced("annotation-home", "Short reflective note introducing the portfolio, in Iris's voice."),
-  },
   {
     id: "assignments",
     label: "Major assignments",
@@ -62,7 +56,7 @@ export const sections: Section[] = [
   {
     id: "colloquy-teaching",
     label: "Colloquy & Teaching Presentation",
-    heading: "Colloquy and Teaching Presentation",
+    heading: "Colloquy and teaching",
     annotation: voiced(
       "annotation-colloquy-teaching",
       "Reflective annotation: what Iris learned from these two, in Iris's voice.",

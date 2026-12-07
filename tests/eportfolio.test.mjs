@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { identity, sections, unresolved, invariantProblems, itemsFor } from '../src/content/eportfolio.ts';
-import { pieces, pagePieces, courseAccent, monthYear, reflectionFor } from '../src/content/writing.ts';
+import { pieces, pagePieces, courseAccent, monthYear } from '../src/content/writing.ts';
 
 const root = path.join(import.meta.dirname, '..');
 const pub = (href) => path.join(root, 'public', href);
@@ -38,7 +38,7 @@ test('every course in use has an accent', () => {
 
 test('every home section carries an annotation slot and lists pieces', () => {
   for (const s of sections) assert.ok(s.annotation, `${s.id} has no annotation slot`);
-  for (const s of sections.filter((x) => x.id !== 'home')) assert.ok(itemsFor(s.id).length > 0, `${s.id} lists nothing`);
+  for (const s of sections) assert.ok(itemsFor(s.id).length > 0, `${s.id} lists nothing`);
 });
 
 test('unresolved() counts exactly what the data declares', () => {
@@ -70,7 +70,7 @@ test('no photo of Iris on the site (her decision): no photo field, no photo file
   assert.equal(files.some((f) => /photo|headshot|portrait/i.test(f)), false);
 });
 
-test('per-piece reflections are optional and never block shipping', () => {
-  for (const p of pieces) assert.ok(reflectionFor(p.slug) === undefined || typeof reflectionFor(p.slug).text === 'string');
-  assert.ok(!unresolved().some((u) => /reflection\b/i.test(u.where) && u.where.includes('·') && u.where.includes('reflection')));
+test('only the two section reflections exist: no home reflection, no per-piece reflection', () => {
+  assert.deepEqual(sections.map((s) => s.id), ['assignments', 'colloquy-teaching']);
+  for (const p of pieces) assert.equal('reflection' in p, false);
 });

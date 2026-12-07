@@ -32,6 +32,8 @@
   --color-rule: #34405a; /* every border and hairline */
   --color-rule-hover: #6b7896;
   --color-dash: #5a6680; /* dashed outlines */
+  --color-btn: #4a5670; /* outline button border */
+  --color-deep: #141c2c; /* text on the solid button */
   --color-track: #2b3a5a; /* reading-progress track */
   --color-paper: #ece6dc; /* headings, active nav, the solid button */
   --color-sky: #6aa6c8; /* ENC 1101 */

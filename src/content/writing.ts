@@ -54,20 +54,16 @@ export type Piece = {
   /** A line from the text, set large after the first section (verbatim from the piece). */
   pullQuote?: string;
   files?: PortfolioFile[];
+  /** How the piece reads on the home page card (from the home mock-up). */
+  home: { kind: string; meta: string; cover: "homeTime" | "homeMenhir" | "homeColloquy" | "homeTeaching" };
   /** Not yet confirmed by Iris. Shown on the piece, listed by unresolved(). */
   assumed?: string;
 };
 
-/**
- * Optional per-piece reflection: shown on the piece's page only once Iris has approved the
- * text (voice file `reflection-<slug>`). Not required to ship; the section annotations are.
- */
-export const reflectionFor = (slug: string): { text: string } | undefined =>
-  `reflection-${slug}` in voice ? { text: voice[`reflection-${slug}`] } : undefined;
-
 export const pieces: Piece[] = [
   {
     slug: "time-aplenty",
+    home: { kind: "Reflection paper", meta: "Professor Melissa Schuck · Final draft", cover: "homeTime" },
     title: "Time Aplenty",
     summary: "A reflection essay on time management, ADHD and executive function, built from research and from daily life.",
     meta: "ENC1101 Honors · Professor Melissa Schuck · Reflection Paper, final draft",
@@ -83,6 +79,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: "menhir",
+    home: { kind: "Art review", meta: "The History of Art II · Professor Tyrus Clutter", cover: "homeMenhir" },
     title: "“Menhir” and “Posthuman Habitats 2”",
     summary: "Two sculptures at the Webber Gallery: one built from stoneware tiles, one woven from strands.",
     meta: "The History of Art II (ARH 2051) · Professor Tyrus Clutter · Fall 2026",
@@ -103,6 +100,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: "colloquy",
+    home: { kind: "Colloquy", meta: "Popular Resource Colloquy", cover: "homeColloquy" },
     title: "The First Story Gets In Free",
     summary: "Written notes and questions for a Popular Resource Colloquy on why people believe misinformation.",
     meta: "ENC1101 Honors · Popular Resource Colloquy",
@@ -116,6 +114,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: "teaching-presentation",
+    home: { kind: "Teaching presentation", meta: "The art of rapid prototyping", cover: "homeTeaching" },
     title: "From Imagination to Reality",
     summary: "An Honors teaching presentation on rapid prototyping: slides, a lecture outline and a class activity.",
     meta: "ENC1101 Honors · Teaching Presentation · “the art of rapid prototyping”",
@@ -134,9 +133,9 @@ export const pieces: Piece[] = [
 ];
 
 /** Course accents, declared once. Full class names so Tailwind can see them. */
-export const courseAccent: Record<Course, { name: string; bg: string; text: string }> = {
-  "ENC 1101": { name: "Composition", bg: "bg-sky", text: "text-sky" },
-  "ARH 2051": { name: "History of Art II", bg: "bg-amber", text: "text-amber" },
+export const courseAccent: Record<Course, { name: string; label: string; bg: string; text: string }> = {
+  "ENC 1101": { name: "Composition", label: "ENC 1101 Honors", bg: "bg-sky", text: "text-sky" },
+  "ARH 2051": { name: "History of Art II", label: "ARH 2051", bg: "bg-amber", text: "text-amber" },
 };
 
 /** The line under the page title. */
