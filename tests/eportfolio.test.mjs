@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { identity, sections, unresolved, invariantProblems, itemsFor } from '../src/content/eportfolio.ts';
-import { pieces, pagePieces, allTags, tagAccent, monthYear, reflectionFor } from '../src/content/writing.ts';
+import { pieces, pagePieces, courseAccent, monthYear, reflectionFor } from '../src/content/writing.ts';
 
 const root = path.join(import.meta.dirname, '..');
 const pub = (href) => path.join(root, 'public', href);
@@ -32,18 +32,13 @@ test('Iris never publishes the Pudu material (instruction from Iris)', () => {
   for (const f of fs.readdirSync(dir)) assert.doesNotMatch(fs.readFileSync(path.join(dir, f), 'utf8'), /pudu/i, f);
 });
 
-test('every tag in use has an accent, so chips never fall back by accident', () => {
-  for (const tag of allTags()) assert.ok(tag in tagAccent, `no accent for tag ${tag}`);
+test('every course in use has an accent', () => {
+  for (const p of pieces) assert.ok(p.course in courseAccent, `no accent for ${p.course}`);
 });
 
 test('every home section carries an annotation slot and lists pieces', () => {
   for (const s of sections) assert.ok(s.annotation, `${s.id} has no annotation slot`);
   for (const s of sections.filter((x) => x.id !== 'home')) assert.ok(itemsFor(s.id).length > 0, `${s.id} lists nothing`);
-});
-
-test('samples are visible in unresolved(), so ship-check fails while any exist', () => {
-  const samples = pieces.filter((p) => p.sample);
-  for (const s of samples) assert.ok(unresolved().some((u) => u.what.includes('SAMPLE') && u.where.includes(s.title)), `${s.slug} not listed`);
 });
 
 test('unresolved() counts exactly what the data declares', () => {
@@ -54,8 +49,6 @@ test('unresolved() counts exactly what the data declares', () => {
     pieces.reduce(
       (n, p) =>
         n +
-        (p.sample ? 1 : 0) +
-        (p.awaiting ? 1 : 0) +
         (p.assumed ? 1 : 0),
       0,
     );
@@ -67,8 +60,8 @@ test('month and year formatting needs no timezone', () => {
   assert.equal(monthYear('2026-01-01'), 'January 2026');
 });
 
-test('pagePieces excludes placeholder slots', () => {
-  assert.ok(pagePieces().every((p) => !p.awaiting));
+test('every piece gets a page', () => {
+  assert.equal(pagePieces().length, pieces.length);
 });
 
 test('no photo of Iris on the site (her decision): no photo field, no photo files', () => {

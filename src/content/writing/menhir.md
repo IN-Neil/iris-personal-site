@@ -1,7 +1,3 @@
-*Art Review. The History of Art II, Fall Semester 2026. Final text as submitted.*
-
-*The section titles are here for reading only. They are not in the submitted paper.*
-
 ### No accidents
 
 At the Webber Gallery, I walked into an exhibition called "The Handmades' Tales." I looked at two sculptures by two different artists. Kelsey Barton's "Menhir" and Changil Kim's "Posthuman Habitats 2" were both built from many small parts, and to me neither of them looked like an accident. One tile left on a pedestal or one strand caught on a wall mount could have been an accident, but hundreds arranged together, as they were in both pieces, couldn't possibly. What I felt in front of both was recognition. Something was here and made this for a reason. When I walked over to "Menhir," I stopped and thought, "Huh." It was hard to look away. Each little tile had its own distinct texture and voice. I wondered what it was for, why it was made. The nest was the contrast. Cozy and cohesive, each strand blending so well into the next, it told me exactly what it was for.

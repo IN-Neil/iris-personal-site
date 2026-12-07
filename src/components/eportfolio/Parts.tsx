@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { monthYear, type Piece, type Voiced } from "@/content/writing";
+import { courseAccent } from "@/content/writing";
+import { type Piece, type Voiced } from "@/content/writing";
 
-const pixelLabel = "font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]";
-
+/** The outline button (links to files, elsewhere, and between pages). Silkscreen label, hairline border. */
 export const buttonClass =
-  "inline-flex min-h-11 items-center gap-2 border border-mist/50 px-3 py-1.5 font-serif text-[1rem] font-medium text-mist transition-colors hover:border-mist hover:bg-mist hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
+  "label inline-flex min-h-11 items-center gap-2 border border-dash px-4 py-2 !text-paper transition-colors hover:border-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy";
 
-/** The site's one button (DESIGN.md "Link button"). Internal href uses Link; external opens a new tab. */
 export function LinkButton({
   href,
   children,
@@ -22,9 +21,7 @@ export function LinkButton({
     return (
       <a href={href} target="_blank" rel="noreferrer" className={buttonClass}>
         {children}
-        <span aria-hidden="true" className="text-[0.55rem]">
-          ↗
-        </span>
+        <span aria-hidden="true">↗</span>
       </a>
     );
   }
@@ -32,9 +29,7 @@ export function LinkButton({
     return (
       <a href={href} download className={buttonClass}>
         {children}
-        <span aria-hidden="true" className="text-[0.7rem]">
-          ↓
-        </span>
+        <span aria-hidden="true">↓</span>
       </a>
     );
   }
@@ -45,13 +40,25 @@ export function LinkButton({
   );
 }
 
-/** Pixelify draws parentheses like braces, so parentheses are set in the serif face. */
+/** The solid call to action ("Take the paper boat journey →"). */
+export function LinkSolid({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="label inline-flex min-h-11 items-center bg-paper px-[22px] py-4 !text-page hover:!text-page hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy"
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** Pixelify draws parentheses like braces, so parentheses are set in the text face. */
 export function PixelText({ text }: { text: string }) {
   return (
     <>
       {text.split(/([()])/).map((part, i) =>
         part === "(" || part === ")" ? (
-          <span key={i} className="font-serif font-normal">
+          <span key={i} className="font-body font-normal">
             {part}
           </span>
         ) : (
@@ -62,13 +69,9 @@ export function PixelText({ text }: { text: string }) {
   );
 }
 
-/** Shown wherever something is not confirmed yet. Disappears with the thing it marks. */
+/** Shown wherever something is not confirmed yet (only while the Draft box has items). */
 export function Marker({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mt-2 inline-block border border-dashed border-poppy/70 px-2 py-1 font-serif text-[1rem] tracking-[0.02em] text-poppy">
-      {children}
-    </p>
-  );
+  return <p className="mt-2 inline-block border border-dashed border-poppy/70 px-2 py-1 text-[0.95rem] text-poppy">{children}</p>;
 }
 
 /** Text that explains Iris: her approved words, or a marked placeholder. */
@@ -77,7 +80,7 @@ export function VoicedText({ value, className }: { value: Voiced; className?: st
     return (
       <div className="border border-dashed border-poppy/70 p-4">
         <Marker>Placeholder · not approved yet</Marker>
-        <p className="mt-2 text-[0.95rem] leading-relaxed text-mist/70">{value.placeholder}</p>
+        <p className="mt-2 text-[1rem] leading-relaxed text-dim">{value.placeholder}</p>
       </div>
     );
   }
@@ -92,14 +95,31 @@ export function VoicedText({ value, className }: { value: Voiced; className?: st
   );
 }
 
+/** The reflection box: amber rule, Silkscreen label, text in the page's reading face. */
 export function Annotation({ value }: { value: Voiced }) {
   return (
-    <aside aria-label="Reflective annotation" className="mt-8 border-l-2 border-sandstone/70 pl-5">
-      <p className={pixelLabel}>Reflection</p>
-      <div className="mt-2">
-        <VoicedText value={value} className="max-w-[40rem] text-[1.05rem] leading-[1.65] text-mist/90 md:text-[1.1rem]" />
+    <aside aria-label="Reflective annotation" className="mt-8 border-l-2 border-amber pl-7">
+      <p className="label !text-amber">Reflection</p>
+      <div className="mt-3.5">
+        <VoicedText value={value} className="max-w-[40rem] text-[20px] leading-[1.55] text-text" />
       </div>
     </aside>
+  );
+}
+
+/** The small "● ENC 1101 · Reflection essay" line above a title. */
+export function Kicker({ piece, extra }: { piece: Piece; extra?: string }) {
+  const accent = courseAccent[piece.course];
+  return (
+    <div className="label flex items-center gap-2.5">
+      <span className={`h-2.5 w-2.5 flex-none ${accent.bg}`} />
+      <span className={accent.text}>{piece.course}</span>
+      <span aria-hidden="true">·</span>
+      <span>
+        {piece.kind}
+        {extra}
+      </span>
+    </div>
   );
 }
 
@@ -107,27 +127,21 @@ export function Annotation({ value }: { value: Voiced }) {
 export function WorkItem({ piece }: { piece: Piece }) {
   const inline = piece.files && piece.files.length <= 2 ? piece.files : [];
   return (
-    <li className="border-t border-mist/20 py-5">
+    <li className="border-t border-rule py-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8">
         <div className="min-w-0">
-          <h3 className="font-serif text-[1.2rem] leading-snug text-mist md:text-[1.3rem]">{piece.title}</h3>
-          <p className="mt-1 text-[0.95rem] leading-relaxed text-mist/60">
-            {piece.meta}{piece.date && ` · ${monthYear(piece.date)}`}
-          </p>
-          {piece.sample && <Marker>Sample · made-up content, never ships</Marker>}
+          <h3 className="text-[1.5rem] font-bold leading-snug text-paper">{piece.title}</h3>
+          <p className="mt-1 text-[1.05rem] leading-relaxed text-dim">{piece.meta}</p>
           {piece.assumed && <Marker>Assumed · {piece.assumed}</Marker>}
-          {piece.awaiting && <Marker>Placeholder · {piece.awaiting}</Marker>}
         </div>
-        {!piece.awaiting && (
-          <div className="flex shrink-0 flex-wrap gap-2 self-start">
-            <LinkButton href={`/writing/${piece.slug}`}>{piece.hasText ? "Read →" : "View →"}</LinkButton>
-            {inline.map((file) => (
-              <LinkButton key={file.href} href={file.href} download>
-                {file.format}
-              </LinkButton>
-            ))}
-          </div>
-        )}
+        <div className="flex shrink-0 flex-wrap gap-2 self-start">
+          <LinkButton href={`/writing/${piece.slug}`}>{piece.hasText ? "Read →" : "View →"}</LinkButton>
+          {inline.map((file) => (
+            <LinkButton key={file.href} href={file.href} download>
+              {file.format}
+            </LinkButton>
+          ))}
+        </div>
       </div>
     </li>
   );

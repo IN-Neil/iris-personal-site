@@ -19,6 +19,33 @@
   --font-serif: var(--font-piazzolla), ui-serif, Georgia, serif;
   --font-sans: var(--font-piazzolla), ui-serif, Georgia, serif;
   --font-pixel: var(--font-pixelify), ui-monospace, monospace;
+
+  /* Portfolio pages (from Iris's design mock-ups): Alegreya text, Silkscreen labels */
+  --font-body: var(--font-alegreya), Georgia, serif;
+  --font-label: var(--font-silkscreen), ui-monospace, monospace;
+  --color-page: #1e283d;
+  --color-copy: #d6d0c5; /* article paragraphs */
+  --color-text: #cfc8bd; /* default text on the portfolio pages */
+  --color-sub: #c4bdb1; /* subtitle under a title */
+  --color-soft: #b7b0a5; /* summaries */
+  --color-dim: #9aa3b5; /* labels, nav, captions */
+  --color-rule: #34405a; /* every border and hairline */
+  --color-rule-hover: #6b7896;
+  --color-dash: #5a6680; /* dashed outlines */
+  --color-track: #2b3a5a; /* reading-progress track */
+  --color-paper: #ece6dc; /* headings, active nav, the solid button */
+  --color-sky: #6aa6c8; /* ENC 1101 */
+  --color-amber: #d9a07a; /* ARH 2051, bullets, pull-quote rule */
+}
+
+/* The tiny Silkscreen label used for nav, kickers, captions and calls to action. */
+@utility label {
+  font-family: var(--font-label);
+  line-height: normal;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-dim);
 }
 
 html {
@@ -579,82 +606,130 @@ body {
   }
 }
 
-/* ---- Article text (the /writing/[slug] pages) --------------------------- */
+/* ---- Portfolio pages -------------------------------------------------- */
 
-/*
- * Iris's own writing, rendered from markdown. Serif, short lines, serif headings,
- * hairlines instead of boxes. Same tokens as the rest of the site.
- */
-.prose-night {
-  max-width: 40rem;
-  font-size: 1.1rem;
-  line-height: 1.75;
-  color: color-mix(in srgb, var(--color-mist) 90%, transparent);
+/* Wraps / and /writing: the mock-ups' page color and text face. Anything inside that still
+   says font-serif gets Alegreya too, so older components match without edits. */
+.folio {
+  --font-serif: var(--font-body);
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+.folio a {
+  text-decoration: none;
+}
+.folio-card {
+  transition: border-color 0.15s;
+}
+.folio-card:hover {
+  border-color: var(--color-rule-hover);
+}
+.folio-card:hover .go {
+  color: var(--color-paper);
+}
+@media (max-width: 767px) {
+  .folio-header {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ---- Article text (mock-up values) ------------------------------------- */
+
+.article-body {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
   overflow-wrap: anywhere;
 }
-.prose-night > * + * {
-  margin-top: 1.1rem;
+.article-body p,
+.article-body li {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.75;
+  color: var(--color-copy);
 }
-.prose-night h1,
-.prose-night h2,
-.prose-night h3,
-.prose-night h4 {
-  margin-top: 2.5rem;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--color-mist);
+.article-body strong {
+  color: var(--color-paper);
+  font-weight: 700;
 }
-.prose-night h1,
-.prose-night h2 {
-  font-size: 1.6rem;
-}
-.prose-night h3,
-.prose-night h4 {
-  font-size: 1.3rem;
-}
-.prose-night strong {
-  color: var(--color-mist);
-  font-weight: 600;
-}
-.prose-night a {
-  color: var(--color-surf);
+.article-body a {
+  color: var(--color-sky);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.prose-night a:hover {
-  color: var(--color-mist);
+.article-body a:hover {
+  color: #fff;
 }
-.prose-night ul,
-.prose-night ol {
-  padding-left: 1.4rem;
+.article-body h2 {
+  margin: 56px 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--color-paper);
+  scroll-margin-top: 24px;
 }
-.prose-night ul {
+.article-body h2 > span {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--color-amber);
+}
+.article-body ul,
+.article-body ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.article-body ul {
   list-style: square;
 }
-.prose-night ol {
+.article-body ol {
   list-style: decimal;
 }
-.prose-night li + li {
-  margin-top: 0.35rem;
+.article-body li > ul,
+.article-body li > ol {
+  margin-top: 8px;
 }
-.prose-night li > ul,
-.prose-night li > ol {
-  margin-top: 0.35rem;
+.article-body blockquote {
+  margin: 40px 0;
+  padding: 8px 0 8px 32px;
+  border-left: 4px solid var(--color-amber);
 }
-.prose-night blockquote {
-  border-left: 2px solid color-mix(in srgb, var(--color-sandstone) 70%, transparent);
-  padding-left: 1.2rem;
-  color: color-mix(in srgb, var(--color-mist) 75%, transparent);
+.article-body blockquote p {
+  font-style: italic;
+  font-size: 34px;
+  line-height: 1.35;
+  color: var(--color-paper);
 }
-.prose-night hr {
+.article-body hr {
   border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--color-mist) 20%, transparent);
-  margin-block: 2rem;
+  border-top: 1px solid var(--color-rule);
+  margin: 16px 0;
 }
 @media (max-width: 767px) {
-  .prose-night {
-    font-size: 1.05rem;
+  .article-body p,
+  .article-body li {
+    font-size: 19px;
     line-height: 1.7;
+  }
+  .article-body h2 {
+    font-size: 24px;
+    margin-top: 40px;
+  }
+  .article-body blockquote {
+    padding-left: 20px;
+  }
+  .article-body blockquote p {
+    font-size: 26px;
   }
 }

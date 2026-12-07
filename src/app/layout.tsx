@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Piazzolla, Pixelify_Sans } from "next/font/google";
+import { Alegreya, Piazzolla, Pixelify_Sans, Silkscreen } from "next/font/google";
 import { intro, person } from "@/content/site";
 import "./globals.css";
 
@@ -14,6 +14,21 @@ const serif = Piazzolla({
 const pixel = Pixelify_Sans({
   variable: "--font-pixelify",
   subsets: ["latin"],
+});
+
+// The portfolio pages (/, /writing) use Alegreya for text and Silkscreen for tiny labels, from
+// Iris's design mock-ups. The journey keeps Piazzolla. Pixelify Sans is for big headings.
+const alegreya = Alegreya({
+  variable: "--font-alegreya",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
+});
+
+const silkscreen = Silkscreen({
+  variable: "--font-silkscreen",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -35,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${pixel.variable} h-full antialiased`}>
+    <html lang="en" className={`${serif.variable} ${pixel.variable} ${alegreya.variable} ${silkscreen.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

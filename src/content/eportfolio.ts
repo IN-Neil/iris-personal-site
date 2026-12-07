@@ -12,6 +12,7 @@
  * NOTE: no "@/" imports here, so node can load this file in tests.
  */
 import {
+  courseAccent,
   newestFirst,
   pieces,
   voiced,
@@ -69,9 +70,9 @@ export const sections: Section[] = [
   },
 ];
 
-/** Home-section rows come from the one list of pieces: the featured one first, then newest first. Samples never appear. */
+/** Home-section rows come from the one list of pieces: the featured one first, then newest first. */
 export const itemsFor = (id: Section["id"]): Piece[] =>
-  newestFirst(pieces.filter((p) => p.section === id && !p.sample)).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  newestFirst(pieces.filter((p) => p.section === id)).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
 /** Site navigation, declared once. Anchors work from every page. */
 export const nav = [
@@ -96,8 +97,6 @@ export function unresolved(): Unresolved[] {
     if ("placeholder" in section.annotation) out.push({ where: `${section.label} · annotation`, what: section.annotation.placeholder });
   }
   for (const piece of pieces) {
-    if (piece.sample) out.push({ where: `Writing · ${piece.title}`, what: "SAMPLE piece with made-up content. Remove it before shipping." });
-    if (piece.awaiting) out.push({ where: `Writing · ${piece.title}`, what: piece.awaiting });
     if (piece.assumed) out.push({ where: `Writing · ${piece.title}`, what: piece.assumed });
   }
   return out;
@@ -113,10 +112,8 @@ export function invariantProblems(): string[] {
     if (slugs.has(piece.slug)) problems.push(`duplicate slug ${piece.slug}`);
     slugs.add(piece.slug);
     if (!homeIds.has(piece.section)) problems.push(`${piece.slug}: unknown home section ${piece.section}`);
-    if (!piece.awaiting && !piece.hasText && !piece.files) problems.push(`${piece.slug}: nothing to open (no text, no files, no 'awaiting')`);
-    if (piece.awaiting && (piece.files || piece.hasText)) problems.push(`${piece.slug}: has content but still says it is awaiting`);
-    if (piece.tags.length === 0) problems.push(`${piece.slug}: no tags`);
-    if (new Set(piece.tags).size !== piece.tags.length) problems.push(`${piece.slug}: duplicate tags`);
+    if (!piece.hasText && !piece.files) problems.push(`${piece.slug}: nothing to open (no text, no files)`);
+    if (!(piece.course in courseAccent)) problems.push(`${piece.slug}: unknown course ${piece.course}`);
     if (piece.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(piece.date)) problems.push(`${piece.slug}: bad date ${piece.date}`);
   }
   if (pieces.filter((p) => p.featured).length !== 1) problems.push("exactly one featured piece is required");

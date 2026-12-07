@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Annotation, LinkButton, Marker, PixelText } from "@/components/eportfolio/Parts";
+import { Annotation, Kicker, LinkButton, Marker } from "@/components/eportfolio/Parts";
+import { PixelArt } from "@/components/eportfolio/PixelArt";
 import { Shell } from "@/components/eportfolio/Shell";
-import { PieceCard, SampleChip, TagChip } from "@/components/writing/Cards";
-import { Cover } from "@/components/writing/Cover";
+import { MiniCard } from "@/components/writing/Cards";
+import { ReadingProgress } from "@/components/writing/ReadingProgress";
 import { identity } from "@/content/eportfolio";
-import { bySlug, monthYear, newestFirst, pagePieces, reflectionFor } from "@/content/writing";
+import { bySlug, monthYear, newestFirst, pagePieces, pieces, reflectionFor } from "@/content/writing";
 import { renderBody } from "@/lib/writing-body";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,49 +21,71 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PiecePage({ params }: Props) {
   const piece = bySlug((await params).slug)!;
-  const body = piece.hasText ? renderBody(piece.slug) : null;
-  const more = newestFirst(pagePieces().filter((p) => p.slug !== piece.slug && !p.sample)).slice(0, 2);
+  const body = piece.hasText ? renderBody(piece.slug, piece.pullQuote) : null;
+  const toc = body && body.headings.length > 1 ? body.headings : [];
+  const more = newestFirst(pieces.filter((p) => p.slug !== piece.slug)).slice(0, 2);
+  const reflection = reflectionFor(piece.slug);
 
   return (
-    <Shell
-      current="/writing"
-      label="Writing"
-      footer={
-        <p className="font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]">
-          <PixelText text={identity.name.display} /> · {identity.course}
-        </p>
-      }
-    >
-      <main className="relative mx-auto w-full max-w-[64rem] px-5 md:px-10">
-        <article className="mt-10 md:mt-16">
-          <Link
-            href="/writing"
-            className="inline-flex min-h-11 items-center font-serif text-[1rem] tracking-[0.02em] text-mist/75 hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy"
-          >
+    <Shell current="/writing" belowHeader={<ReadingProgress />}>
+      <main className="relative mx-auto flex max-w-[1200px] flex-wrap gap-x-16 gap-y-6 px-6 pt-10 md:px-12 md:pt-[72px]">
+        <aside className="flex flex-col gap-10 md:flex-[0_0_220px]">
+          <Link href="/writing" className="label inline-flex min-h-11 items-center hover:!text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy">
             ← All writing
           </Link>
-
-          <header className="mt-4 max-w-[48rem]">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              {piece.date && <span className="font-serif text-[1rem] tracking-[0.02em] text-mist/75">{monthYear(piece.date)}</span>}
-              {piece.sample && <SampleChip />}
-              {piece.tags.map((tag) => (
-                <TagChip key={tag} tag={tag} />
+          {toc.length > 0 && (
+            <nav aria-label={`In this ${piece.kind.toLowerCase().split(" ").pop()}`} className="hidden flex-col gap-1.5 md:flex">
+              <span className="label pb-1.5">In this {piece.kind.toLowerCase().split(" ").pop()}</span>
+              {toc.map((h, i) => (
+                <a
+                  key={h.id}
+                  href={`#${h.id}`}
+                  className={`flex items-center gap-3 py-2.5 text-[17px] leading-[1.3] hover:text-paper ${i === 0 ? "text-paper" : "text-dim"}`}
+                >
+                  <span aria-hidden="true" className={`h-2 w-2 flex-none border border-amber ${i === 0 ? "bg-amber" : "bg-transparent"}`} />
+                  {h.text}
+                </a>
               ))}
-            </div>
-            <h1 className="mt-4 font-pixel text-[clamp(1.7rem,4.6vw,2.9rem)] font-bold leading-[1.15] text-mist">
-              <PixelText text={piece.title} />
-            </h1>
-            <p className="mt-4 text-[1.05rem] leading-[1.6] text-mist/75 md:text-[1.15rem]">{piece.summary}</p>
-            <p className="mt-2 text-[0.95rem] leading-relaxed text-mist/60">{piece.meta}</p>
-            {piece.sample && <Marker>Sample · made-up content, never ships</Marker>}
+            </nav>
+          )}
+        </aside>
+
+        <article className="min-w-0 flex-[999_1_560px]">
+          <header className="flex max-w-[840px] flex-col gap-[22px]">
+            <Kicker piece={piece} extra={piece.date ? ` · ${monthYear(piece.date)}` : undefined} />
+            <h1 className="font-pixel text-[clamp(2rem,6vw,3.75rem)] font-semibold leading-[1.08] text-paper">{piece.title}</h1>
+            <p className="text-[21px] leading-[1.5] text-sub md:text-[25px]">{piece.summary}</p>
+            <p className="text-[17px] leading-[1.5] text-dim">{piece.meta}</p>
             {piece.assumed && <Marker>Assumed · {piece.assumed}</Marker>}
           </header>
 
-          <Cover kind={piece.cover} seed={piece.slug} className="mt-8 max-w-[28rem] border border-mist/20" />
+          <figure className="mt-12">
+            {piece.scene ? (
+              <>
+                <div className="h-[200px] overflow-hidden border border-rule md:h-[300px]">
+                  <PixelArt name={piece.scene.art} />
+                </div>
+                <figcaption className="flex flex-wrap justify-between gap-x-6 gap-y-2 pt-3.5 text-[16px] leading-[1.5] text-dim">
+                  <span>{piece.scene.caption}</span>
+                  {piece.scene.note && (
+                    <span className="flex items-center gap-2.5">
+                      <span aria-hidden="true" className="label inline-flex h-3.5 w-3.5 items-center justify-center border border-dash !text-[10px] !tracking-normal">
+                        i
+                      </span>
+                      {piece.scene.note}
+                    </span>
+                  )}
+                </figcaption>
+              </>
+            ) : (
+              <div className="aspect-[16/9] max-w-[560px] overflow-hidden border border-rule">
+                <PixelArt name={piece.cover} />
+              </div>
+            )}
+          </figure>
 
           {piece.files && (
-            <div className="mt-6 flex max-w-[48rem] flex-wrap gap-2" aria-label="Downloads">
+            <div className="mt-8 flex max-w-[840px] flex-wrap gap-2" aria-label="Downloads">
               {piece.files.map((file) => (
                 <LinkButton key={file.href} href={file.href} download>
                   {file.format}
@@ -71,34 +94,33 @@ export default async function PiecePage({ params }: Props) {
             </div>
           )}
 
-          {body && (
-            <div className="mt-10 border-t border-mist/20 pt-8">
-              <div className="prose-night" dangerouslySetInnerHTML={{ __html: body }} />
+          {body && <div className="article-body" dangerouslySetInnerHTML={{ __html: body.html }} />}
+
+          {reflection && (
+            <div className="mt-14 max-w-[700px]">
+              <Annotation value={reflection} />
             </div>
           )}
 
-          {reflectionFor(piece.slug) && (
-            <div className="mt-12 max-w-[48rem]">
-              <Annotation value={reflectionFor(piece.slug)!} />
-            </div>
-          )}
+          <div className="mt-[72px] flex max-w-[700px] flex-wrap items-center justify-between gap-4 border-t border-rule pt-7">
+            <span className="label">End of {piece.kind.toLowerCase()}</span>
+            <Link href="/writing" className="label inline-flex min-h-11 items-center hover:!text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy">
+              Back to all writing ↑
+            </Link>
+          </div>
         </article>
-
-        {more.length > 0 && (
-          <section aria-labelledby="more-heading" className="mt-20">
-            <h2 id="more-heading" className="font-pixel text-[1.5rem] font-medium leading-[1.3] text-mist">
-              More writing
-            </h2>
-            <ul className="mt-6 grid gap-6 md:grid-cols-2">
-              {more.map((p) => (
-                <li key={p.slug} className="flex">
-                  <PieceCard piece={p} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </main>
+
+      <section aria-labelledby="more" className="relative mx-auto mt-[120px] max-w-[1200px] px-6 md:px-12">
+        <h2 id="more" className="mb-6 font-pixel text-[28px] font-medium text-paper">
+          Keep reading
+        </h2>
+        <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))]">
+          {more.map((p) => (
+            <MiniCard key={p.slug} piece={p} />
+          ))}
+        </div>
+      </section>
     </Shell>
   );
 }

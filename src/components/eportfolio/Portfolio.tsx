@@ -1,10 +1,7 @@
 import { Annotation, LinkButton, PixelText, VoicedText, WorkItem } from "@/components/eportfolio/Parts";
 import { Shell } from "@/components/eportfolio/Shell";
-import { Cover } from "@/components/writing/Cover";
 import { identity, itemsFor, sections } from "@/content/eportfolio";
 import { links } from "@/content/site";
-
-const pixelLabel = "font-serif text-[1rem] tracking-[0.02em] text-mist/75 md:text-[0.78rem]";
 
 /** The ePortfolio home: Home, Major assignments, Colloquy & Teaching Presentation, each with its reflection. */
 export function Portfolio() {
@@ -12,24 +9,17 @@ export function Portfolio() {
   const rest = sections.filter((s) => s.id !== "home");
 
   return (
-    <Shell
-      current="/"
-      label={identity.course}
-      footer={
-        <p className={pixelLabel}>
-          <PixelText text={identity.name.display} /> · {identity.course}
-        </p>
-      }
-    >
-      <main className="relative mx-auto w-full max-w-[64rem] px-5 md:px-10">
-        <section id="home" aria-labelledby="home-heading" className="mt-12 scroll-mt-6 md:mt-20">
-          <div className="grid gap-10 md:grid-cols-[1fr_20rem] md:items-center md:gap-12">
+    <Shell current="/">
+      <main className="relative mx-auto max-w-[1200px] px-6 md:px-12">
+        <section id="home" aria-labelledby="home-heading" className="scroll-mt-6 pb-4 pt-16 md:pt-28">
+          <p className="label">{identity.course}</p>
+          <div className="mt-5">
             <div>
-              <h1 id="home-heading" className="font-pixel text-[clamp(2rem,6vw,3.6rem)] font-bold leading-[1.1] text-mist">
+              <h1 id="home-heading" className="font-pixel text-[clamp(2.5rem,7vw,4.5rem)] font-semibold leading-[1.05] text-paper">
                 <PixelText text={identity.name.display} />
               </h1>
               <div className="mt-6">
-                <VoicedText value={identity.bio} className="max-w-[36rem] text-[1.1rem] leading-[1.65] text-mist/90 md:text-[1.2rem]" />
+                <VoicedText value={identity.bio} className="max-w-[40rem] text-[22px] leading-[1.5] text-soft" />
               </div>
               <nav aria-label="Elsewhere" className="mt-8 flex flex-wrap gap-2">
                 <LinkButton href="/writing">All writing →</LinkButton>
@@ -40,22 +30,16 @@ export function Portfolio() {
                 ))}
               </nav>
             </div>
-            {/* A pixel scene from the site in place of a photo (Iris keeps photos of herself off the web). */}
-            <Cover kind="boat" seed="home" className="max-w-[20rem] border border-mist/20" />
           </div>
           <Annotation value={home.annotation} />
         </section>
 
         {rest.map((section) => (
-          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="mt-16 scroll-mt-6 md:mt-24">
-            <p className={pixelLabel}>{section.label}</p>
-            <h2
-              id={`${section.id}-heading`}
-              className="mt-3 font-pixel text-[1.5rem] font-medium leading-[1.3] text-mist md:text-[1.8rem]"
-            >
+          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="mt-20 scroll-mt-6 md:mt-28">
+            <h2 id={`${section.id}-heading`} className="font-pixel text-[clamp(1.75rem,4vw,2.5rem)] font-medium leading-[1.2] text-paper">
               {section.heading}
             </h2>
-            <ul className="mt-6 border-b border-mist/20">
+            <ul className="mt-6 border-b border-rule">
               {itemsFor(section.id).map((piece) => (
                 <WorkItem key={piece.slug} piece={piece} />
               ))}

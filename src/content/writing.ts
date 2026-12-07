@@ -8,7 +8,7 @@
  * - Full text lives in src/content/writing/<slug>.md, copied verbatim by
  *   02-eportfolio/tools/sync-writing.mjs. Never edit those files by hand.
  * - Words that explain Iris (each piece's Reflection) come ONLY from the generated voice file.
- * - Anything unconfirmed (`assumed`, `awaiting`, `sample`, dates) is declared here and listed
+ * - Anything unconfirmed (`assumed`) is declared here and listed
  *   by unresolved() in eportfolio.ts, which the Draft box and `pnpm ship-check` both read.
  *
  * NOTE: no "@/" imports and no fs here, so node can load this file in tests.
@@ -21,8 +21,11 @@ export const voiced = (key: string, need: string): Voiced =>
 
 export type PortfolioFile = { href: string; format: string };
 
-/** Which cover art a card gets. Drawn in the palette, in src/components/writing/Cover.tsx. */
-export type CoverKind = "clock" | "menhir" | "bubbles" | "bulb" | "moon" | "lighthouse" | "cabin" | "boat";
+/** Cover art for the card, from the design mock-ups (src/content/mockup-art.ts). */
+export type CoverKind = "hourglass" | "menhir" | "bubbles" | "bulb";
+
+/** The course a piece belongs to. Its accent color is declared once, in `courseAccent`. */
+export type Course = "ENC 1101" | "ARH 2051";
 
 /** Which ePortfolio home section lists this piece (requirements 2 and 3). */
 export type HomeSection = "assignments" | "colloquy-teaching";
@@ -34,21 +37,25 @@ export type Piece = {
   summary: string;
   /** Course, instructor, term: facts. */
   meta: string;
+  course: Course;
+  /** "Reflection essay", "Art review", ... shown after the course on cards and pages. */
+  kind: string;
+  /** The words on a card's call to action: "Read the essay". */
+  cta: string;
   /** ISO date (YYYY-MM-DD), shown as month and year. Left out when Iris hasn't given one. */
   date?: string;
-  tags: string[];
   cover: CoverKind;
   section: HomeSection;
   featured?: boolean;
   /** Full text is in src/content/writing/<slug>.md. Without it the page shows summary and files only. */
   hasText?: boolean;
+  /** A wide scene above the text, with a caption (the article mock-up). Without it the card art is used. */
+  scene?: { art: "menhirPair"; caption: string; note?: string };
+  /** A line from the text, set large after the first section (verbatim from the piece). */
+  pullQuote?: string;
   files?: PortfolioFile[];
-  /** Why there is nothing to open yet. A piece with `awaiting` gets a placeholder card, no page. */
-  awaiting?: string;
   /** Not yet confirmed by Iris. Shown on the piece, listed by unresolved(). */
   assumed?: string;
-  /** Made-up content, so Iris can see a fuller grid. Fails `pnpm ship-check` while any exists. */
-  sample?: true;
 };
 
 /**
@@ -65,8 +72,10 @@ export const pieces: Piece[] = [
     summary: "A reflection essay on time management, ADHD and executive function, built from research and from daily life.",
     meta: "ENC1101 Honors · Professor Melissa Schuck · Reflection Paper, final draft",
     date: "2026-11-01",
-    tags: ["ENC1101", "Reflection", "Essay"],
-    cover: "clock",
+    course: "ENC 1101",
+    kind: "Reflection essay",
+    cta: "Read the essay",
+    cover: "hourglass",
     section: "assignments",
     featured: true,
     hasText: true,
@@ -75,11 +84,19 @@ export const pieces: Piece[] = [
   {
     slug: "menhir",
     title: "“Menhir” and “Posthuman Habitats 2”",
-    summary: "An art review of two sculptures at the Webber Gallery, one of stoneware tiles and one of woven strands.",
+    summary: "Two sculptures at the Webber Gallery: one built from stoneware tiles, one woven from strands.",
     meta: "The History of Art II (ARH 2051) · Professor Tyrus Clutter · Fall 2026",
     date: "2026-11-13",
-    tags: ["Art History", "Essay"],
+    course: "ARH 2051",
+    kind: "Art review",
+    cta: "Read the review",
     cover: "menhir",
+    scene: {
+      art: "menhirPair",
+      caption: "Left, the standing stone. Right, the nest.",
+      note: "Final text as submitted. Section titles added for reading.",
+    },
+    pullQuote: "Something was here and made this for a reason.",
     section: "assignments",
     hasText: true,
     // No download: the docx header still reads “[Your Name]”. The full text is on the page.
@@ -89,7 +106,9 @@ export const pieces: Piece[] = [
     title: "The First Story Gets In Free",
     summary: "Written notes and questions for a Popular Resource Colloquy on why people believe misinformation.",
     meta: "ENC1101 Honors · Popular Resource Colloquy",
-    tags: ["ENC1101", "Colloquy"],
+    course: "ENC 1101",
+    kind: "Colloquy notes",
+    cta: "Read the notes",
     cover: "bubbles",
     section: "colloquy-teaching",
     hasText: true,
@@ -100,7 +119,9 @@ export const pieces: Piece[] = [
     title: "From Imagination to Reality",
     summary: "An Honors teaching presentation on rapid prototyping: slides, a lecture outline and a class activity.",
     meta: "ENC1101 Honors · Teaching Presentation · “the art of rapid prototyping”",
-    tags: ["ENC1101", "Presentation"],
+    course: "ENC 1101",
+    kind: "Teaching presentation",
+    cta: "See the presentation",
     cover: "bulb",
     section: "colloquy-teaching",
     files: [
@@ -112,28 +133,17 @@ export const pieces: Piece[] = [
   },
 ];
 
-/** Tag chips use these accents (full class names so Tailwind can see them). */
-export const tagAccent: Record<string, string> = {
-  ENC1101: "border-surf/60 text-surf",
-  "Art History": "border-sandstone/70 text-sandstone",
-  Reflection: "border-peach/60 text-peach",
-  Essay: "border-mist/40 text-mist/80",
-  Colloquy: "border-moss text-mist/85",
-  Presentation: "border-shell/60 text-shell",
+/** Course accents, declared once. Full class names so Tailwind can see them. */
+export const courseAccent: Record<Course, { name: string; bg: string; text: string }> = {
+  "ENC 1101": { name: "Composition", bg: "bg-sky", text: "text-sky" },
+  "ARH 2051": { name: "History of Art II", bg: "bg-amber", text: "text-amber" },
 };
-export const tagFallback = "border-mist/40 text-mist/80";
 
-const tagOrder = Object.keys(tagAccent);
-
-/** Every tag in use, known tags first in the order above, then the rest alphabetically. */
-export function allTags(list: Piece[] = pieces): string[] {
-  const used = [...new Set(list.flatMap((p) => p.tags))];
-  const rank = (t: string) => (tagOrder.includes(t) ? tagOrder.indexOf(t) : tagOrder.length);
-  return used.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-}
+/** The line under the page title. */
+export const writingIntro = "Four pieces from Fall 2026: two essays, colloquy notes, and a teaching presentation.";
 
 /** Pieces that get their own page (not just a placeholder slot). */
-export const pagePieces = (): Piece[] => pieces.filter((p) => !p.awaiting);
+export const pagePieces = (): Piece[] => pieces;
 
 export const bySlug = (slug: string): Piece | undefined => pieces.find((p) => p.slug === slug);
 
