@@ -1,7 +1,8 @@
-import { HomeCard, LinkSolid, PixelText, VoicedText } from "@/components/eportfolio/Parts";
+import { HomeCard, LinkSolid, VoicedText } from "@/components/eportfolio/Parts";
 import { ReflectionToggle } from "@/components/eportfolio/ReflectionToggle";
 import { Shell } from "@/components/eportfolio/Shell";
 import { identity, itemsFor, sections } from "@/content/eportfolio";
+import { links } from "@/content/site";
 
 /** The ePortfolio home (home mock-up): name and bio, then the two sections, each with its reflection. */
 export function Portfolio() {
@@ -11,16 +12,30 @@ export function Portfolio() {
         <section id="home" aria-labelledby="home-heading" className="flex scroll-mt-6 flex-col gap-10 pb-16 pt-16 md:pb-24 md:pt-[104px]">
           <div className="flex flex-col gap-[18px]">
             <p className="label">{identity.course}</p>
-            <h1 id="home-heading" className="font-pixel text-[clamp(2.25rem,9vw,5.25rem)] font-semibold leading-none text-paper">
-              <PixelText text={identity.name.display} />
+            <h1 id="home-heading" className="font-pixel text-[clamp(2.75rem,9vw,5.25rem)] font-semibold leading-none text-paper">
+              {identity.name.headline}
             </h1>
+            <p className="text-[17px] leading-[1.4] text-dim">{identity.name.subname}</p>
           </div>
-          <div className="flex max-w-[52rem] flex-col gap-7">
-            <VoicedText value={identity.bio} className="text-[22px] leading-[1.55] text-copy" />
-            <div className="pt-1">
-              <LinkSolid href="/writing" deep>
-                All writing →
-              </LinkSolid>
+          <div className="flex flex-wrap items-start gap-16">
+            <div className="flex min-w-0 max-w-[820px] flex-[1_1_560px] flex-col gap-7">
+              <VoicedText value={identity.bio} className="text-[22px] leading-[1.55] text-copy" />
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-1">
+                <LinkSolid href="/writing" deep>
+                  All writing →
+                </LinkSolid>
+                {links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="label inline-flex min-h-11 items-center hover:!text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-poppy"
+                  >
+                    {link.label}
+                    {link.external ? <span aria-hidden="true">&nbsp;↗</span> : null}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </section>

@@ -618,6 +618,7 @@ body {
   background: var(--color-page);
   color: var(--color-text);
   font-family: var(--font-body);
+  line-height: normal; /* as in the mock-ups; every text block sets its own line-height */
 }
 .folio a {
   text-decoration: none;

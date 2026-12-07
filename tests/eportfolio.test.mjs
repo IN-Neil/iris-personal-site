@@ -81,6 +81,8 @@ test('draft text (preview builds only) is never approved text: it always shows u
   }
 });
 
-test('the visible name is "Iris Matos" (her decision)', () => {
+test('the name: tab title "Iris Matos", big headline "Iris", subheading "Gerairis Matos" (her decision)', () => {
   assert.equal(identity.name.display, 'Iris Matos');
+  assert.equal(identity.name.headline, 'Iris');
+  assert.equal(identity.name.subname, 'Gerairis Matos');
 });

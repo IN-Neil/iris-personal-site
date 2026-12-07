@@ -7,13 +7,13 @@ import type { Voiced } from "@/content/writing";
 
 /**
  * A section's heading row and its reflection (home-reflections mock-up). The reflection is a toggle:
- * it starts closed and the reader opens it. The text is in the page's HTML either way (closed means
+ * it starts OPEN (Iris's decision) and the reader can collapse it. The text is in the page's HTML either way (closed means
  * the `hidden` attribute, not "not loaded"), so nothing is fetched later. A real <button> with
  * aria-expanded / aria-controls, so Enter and Space work and screen readers announce the state.
  * The cards go below this component (the mock-up shows an open reflection above them).
  */
 export function ReflectionToggle({ id, heading, value }: { id: string; heading: string; value: Voiced }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const panelId = `refl-${id}`;
 
   return (
@@ -24,7 +24,7 @@ export function ReflectionToggle({ id, heading, value }: { id: string; heading: 
         </h2>
         <span aria-hidden="true" className="flex-auto" />
         <div aria-hidden="true" className="h-6 min-w-16 flex-[0_1_200px] overflow-hidden">
-          <PixelArt name={open ? "toggleLineOpen" : "toggleLineClosed"} />
+          <PixelArt name={open ? "toggleLineOpen" : "toggleLineClosed"} align="xMax" />
         </div>
         <button
           type="button"

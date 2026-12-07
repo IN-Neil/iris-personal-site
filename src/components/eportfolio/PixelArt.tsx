@@ -4,11 +4,14 @@ import { art, type Art } from "@/content/mockup-art";
 export function PixelArt({
   name,
   fit = "slice",
+  align = "xMid",
   className = "",
 }: {
   name: keyof typeof art;
   /** "slice" fills the box and crops; "meet" fits the whole picture. */
   fit?: "slice" | "meet";
+  /** Which edge stays put when slicing: the reflection toggle's leader line keeps its right end (the arrowhead). */
+  align?: "xMid" | "xMax" | "xMin";
   className?: string;
 }) {
   const a: Art = art[name];
@@ -17,7 +20,7 @@ export function PixelArt({
       viewBox={a.viewBox}
       width="100%"
       height="100%"
-      preserveAspectRatio={`xMidYMid ${fit}`}
+      preserveAspectRatio={`${align}YMid ${fit}`}
       shapeRendering="crispEdges"
       aria-hidden="true"
       className={`block ${className}`}

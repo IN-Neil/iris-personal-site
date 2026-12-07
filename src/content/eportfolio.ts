@@ -31,13 +31,16 @@ export type Section = {
   annotation: Voiced;
 };
 
-export type Name = { display: string; assumed?: string };
+/** `display` is the name in titles and meta; the home page shows `headline` large with `subname` under it. */
+export type Name = { display: string; headline: string; subname: string; assumed?: string };
 
 /** Home (requirement 1). */
 /** No photo, on purpose: Iris keeps photos of herself off the public web. */
 export const identity: { name: Name; bio: Voiced; course: string } = {
   name: {
     display: "Iris Matos",
+    headline: "Iris",
+    subname: "Gerairis Matos",
   },
   bio: voiced("bio", "3 to 5 sentence bio in Iris's voice: field of study, career interests, strengths."),
   course: "ENC 1101 Honors ePortfolio · Fall 2026",
